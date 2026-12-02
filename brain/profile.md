@@ -1,6 +1,6 @@
 # Profile
 
-Application data for fit scoring, drafting and, if separately authorized, form filling. Facts below come from the CV text supplied in chat on 2026-12-02. The original PDF was not present in the workspace, so its file path remains TODO. Keep unknown values as `TODO(you)`; never infer or invent them.
+Application data for fit scoring and, when a note is approved, form filling. Facts below come from the CV text supplied in chat on 2026-12-02; the source PDF lives at `brain/arvianto-wicaksono-cv.pdf` and the certificates at `brain/arvianto-wicaksono-certs.pdf`. Keep unknown values as `TODO(you)`; never infer or invent them.
 
 ## Identity
 
@@ -130,7 +130,8 @@ A GitHub application that works in the Pull Request interface with an AI agent a
 
 ## Resume
 
-- file path: TODO(you) (the source PDF was not available in the workspace; target: `/home/arvi/Job Applications/brain/cv-v1.pdf`, kept out of git via `.git/info/exclude`)
+- resume file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-cv.pdf` (drop the PDF here; kept out of git via `.git/info/exclude`; plain descriptive filename so it looks right as an attachment)
+- certifications file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-certs.pdf` (single PDF with digital copies of certificates; used when a form asks for certifications; kept out of git)
 - variants: frontend-focused; this CV also includes full-stack experience
 
 ## Role keywords
