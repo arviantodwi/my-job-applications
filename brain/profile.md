@@ -8,7 +8,7 @@ Application data for fit scoring, drafting and, if separately authorized, form f
 - title: Mid Frontend Developer
 - email: dev@arvian.to
 - phone: +628112343432
-- location and timezone: Yogyakarta, Indonesia; timezone: TODO(you)
+- location and timezone: Yogyakarta, Indonesia (UTC+7, Asia/Jakarta); comfortable working across any timezone
 
 ## Links
 
@@ -124,18 +124,29 @@ A GitHub application that works in the Pull Request interface with an AI agent a
 
 - years of professional software development: 5 years of frontend development is explicitly stated; the CV reports 13 years in tech overall, including 8 years in UI/UX design. It does not separately state total software-development years.
 - key skills with years: React, TypeScript, Tailwind CSS, Next.js, Remix and the skills listed above; per-skill years are not stated in the CV.
-- work authorization (EU and/or others, remote ready): TODO(you)
-- notice period: TODO(you)
-- salary expectation (optional): TODO(you)
+- work authorization: Indonesian citizen. When a form asks about the country of residence (Indonesia): yes, eligible. When it asks about any other country: no, not eligible without a visa. Remote positions preferred.
+- notice period: immediate, for remote positions
+- salary expectation: USD 4,000 to USD 5,500 (range as stated, unit unspecified)
 
 ## Resume
 
 - file path: TODO(you) (the source PDF was not available in the workspace; target: `/home/arvi/Job Applications/brain/cv-v1.pdf`, kept out of git via `.git/info/exclude`)
 - variants: frontend-focused; this CV also includes full-stack experience
 
+## Role keywords
+
+Matching rule for the runner: lowercase the title, strip spaces, hyphens and periods, then match aliases as whole-token sequences. Never match raw substrings: short tokens would otherwise false-hit "side" (sde), "build" and "guide" (ui).
+
+- software-developer: software developer, software engineer, software development engineer, sde
+- frontend-developer: frontend developer, frontend engineer (normalization covers "front end" and "front-end" spellings)
+- fullstack-developer: fullstack developer, fullstack engineer (normalization covers "full stack" and "full-stack" spellings)
+- ui-engineer: ui engineer, ui developer
+
+A title matching any alias of a family belongs to that family; the family label is written into the draft frontmatter as `role_family`. A title matching no family scores accordingly and is usually skipped.
+
 ## Preferences
 
-- remote only: TODO(you) (the CV says remote-first and flexible working hours are preferred, but does not state remote-only)
-- roles in scope: software development, SDE, frontend, fullstack and UI roles, especially React, TypeScript and Tailwind
+- remote only: yes, remote only for now
+- roles in scope: the four families in `## Role keywords` above; stack emphasis especially React, TypeScript and Tailwind
 - roles excluded: staff, principal, lead, hybrid
-- cover letter tone: TODO(you)
+- cover letter tone: semi-casual and friendly, a warm colleague and helpful peer. Never use em dashes. Write like a competent non-native English speaker, around a 7 out of 10 grammar feel: natural, direct, simple sentence structures, not overly polished native copywriting.

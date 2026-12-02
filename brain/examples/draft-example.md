@@ -1,6 +1,7 @@
 ---
 company: PostHog
 role: Technical Support Engineer
+role_family: # none of the four families matched: in a real run this stays empty and the posting is skipped
 url: https://jobs.ashbyhq.com/PostHog/db808740-242e-4a40-ad43-d41f26c049d7
 ats: ashby
 apply_url: https://jobs.ashbyhq.com/PostHog/db808740-242e-4a40-ad43-d41f26c049d7/application

@@ -43,7 +43,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
    - Dedupe: canonicalize the result URL (strip tracking params), compare against every `url:` in `drafts/**` frontmatter and the seen-list in the run log. Fallback fingerprint: company plus title hash.
    - Hard rejects: no real employer page (via-only aggregator result), posting open longer than 4 weeks per the JD page, location not remote, obvious spam or duplicated post.
    - Seen before: log as skipped, no further work.
-6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md` and the keyword set: react, typescript, tailwind, frontend, fullstack, UI, remote. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
+6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md`, its `## Role keywords` map (title matched per the normalization rule there, family recorded as `role_family`) and the stack emphasis: react, typescript, tailwind, remote. A title matching no role family scores low and is usually skipped. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
 7. **Draft.** For each drafted posting:
    - Fetch the full JD page (webfetch first; browser panel when JS-heavy).
    - When the apply form is publicly reachable: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Observed 2026-12-02: newer Greenhouse boards render apply forms client-side, so field enumeration needs the browser panel even when the JD text itself is fetchable.
@@ -58,7 +58,7 @@ Spend in tier order. Before each tier, check the month estimate in the run log w
 
 1. Core sweep: page 1 of every batch. Cost equals batch count. Mandatory, never skipped for budget.
 2. Adaptive depth: one extra page for any batch whose page 1 produced new hits, at most 2 extra pages per run.
-3. Fresh variant: one extra request per run with `tbs=qdr:w`, cycling through batches across runs. Catches fresh postings ranked deep in the unfiltered order.
+3. Fresh variant: one extra request per run, alternating two modes across runs: (a) `tbs=qdr:w` on the batch order, catching fresh postings ranked deep in the unfiltered order; (b) a role-targeted query: the next batch in rotation plus one role family from `brain/profile.md` `## Role keywords`, built as `site:... (alias | alias) "remote" -staff -principal -lead -hybrid`, so each family gets a precision query roughly every 8 days. One credit either way.
 4. Optional tiers, OFF until the user asks: weekly `google_jobs` probe; LinkedIn public-jobs discovery (discovery only, never apply).
 
 Reserve: keep at least 40 credits per month unspent for failure re-runs and hot weeks. A tier blocked by budget is skipped and noted in the run log. If two consecutive weeks end with drafts under the cap and reserve untouched, propose to the user that depth increase.
@@ -74,7 +74,7 @@ Reserve: keep at least 40 credits per month unspent for failure re-runs and hot 
 ## Draft note contract
 
 - Path: `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md`.
-- Frontmatter: `company`, `role`, `url` (canonical, the dedupe key), `ats`, `apply_url`, `source` (batch id), `found` (date), `score` (number), `status` (`draft` on creation; lifecycle: draft, approved, submitted, rejected, expired), `deadline`, `magic_word`, `submitted`, `confirmation`.
+- Frontmatter: `company`, `role`, `role_family` (from the profile's `## Role keywords` map; empty when none matched), `url` (canonical, the dedupe key), `ats`, `apply_url`, `source` (batch id), `found` (date), `score` (number), `status` (`draft` on creation; lifecycle: draft, approved, submitted, rejected, expired), `deadline`, `magic_word`, `submitted`, `confirmation`.
 - Body headings, fixed order, exact names: `Snapshot`, `Fit`, `Fields`, `Cover letter`, `Special instructions`, `Form notes`, `Log`.
 - `Fields`: every visible field in form order, one line each: `N. Label — type, required or optional — answer (source)`. Dropdown and radio answers use the exact option text the form shows. Cover letter textarea points at `## Cover letter`. File upload points at the profile resume reference. Screening questions are Fields entries. EEO and voluntary disclosure fields are always `TODO(you)`.
 - `Special instructions`: magic words and similar recruiter filters, verbatim quote, placement plan, done at draft time.

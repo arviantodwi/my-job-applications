@@ -14,8 +14,10 @@ Rules:
 Text appended after the `site:` operators of every batch. Note: Google cannot negate date operators, so the old `-after:2025-03-20` did nothing and was dropped. Freshness comes from the run cadence plus dedupe, not from the query.
 
 ```
-(engineer | developer) "remote" -staff -principal -lead -hybrid
+(engineer | developer | SDE) "remote" -staff -principal -lead -hybrid
 ```
+
+The `SDE` token exists so titles using the bare acronym still match the OR group. Role aliases beyond that live in `brain/profile.md` under `## Role keywords`: they drive title matching and the rotating role-targeted variant queries, not this base query.
 
 ## List
 
