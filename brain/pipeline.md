@@ -12,18 +12,20 @@ Version 1, scaffolded 2026-12-02.
 - `drafts/YYYY-MM/`: one note per posting. Create the month folder when the first note of that month is written.
 - `brain/batches.md`: GENERATED cache: query batches plus the capability and vendor table. Never hand-edited; see the cache rules below.
 - `brain/run-log.md`: append-only, one entry per run. Anchors the dedupe window.
+- `brain/examples/draft-example.md`: the canonical draft note, built on a real posting. When the contract text below feels ambiguous in an edge case, this file is the reference.
 - `brain/profile.md`: the user's application data. `TODO(you)` markers wait for the user; never invent them.
 - SerpAPI key: `/home/arvi/.config/job-hunt/serpapi.key`, mode 600. Created once from a private card. Never print it, never copy it into notes, never commit it.
+- The resume PDF is a binary and never enters version history: it is excluded via `.git/info/exclude`, and `brain/profile.md` holds only its file path.
 - Hard rule: never read or write the AI knowledge base at `/home/arvi/Knowledge Base`.
 
-## Boundaries: UNSET
+## Boundaries: PARTIAL
 
-These two decisions are open. Until the user fills them in, this pipeline drafts only and never submits anything.
+The resume/profile source has been selected. Site scope for applying remains undecided, so this pipeline drafts only and never submits anything.
 
 - Site scope for applying: UNDECIDED. Company ATS pages, LinkedIn/Indeed, quick-apply only: not yet chosen.
-- Resume and profile source: UNDECIDED. See `brain/profile.md` TODOs.
+- Resume and profile source: DECIDED. Use the user's supplied CV text, captured in `brain/profile.md`, for fit scoring and drafting. The original PDF is not yet available in the workspace; its file path remains TODO in the profile.
 
-While UNDECIDED: discovery, dedupe, scoring, drafting all proceed normally. No form is ever filled and no application is ever submitted, regardless of any `status: approved` note.
+While site scope is UNDECIDED: discovery, dedupe, scoring and drafting all proceed normally. No form is ever filled and no application is ever submitted, regardless of any `status: approved` note.
 
 ## Schedule
 
@@ -44,7 +46,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
 6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md` and the keyword set: react, typescript, tailwind, frontend, fullstack, UI, remote. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
 7. **Draft.** For each drafted posting:
    - Fetch the full JD page (webfetch first; browser panel when JS-heavy).
-   - When the apply form is publicly reachable: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words.
+   - When the apply form is publicly reachable: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Observed 2026-12-02: newer Greenhouse boards render apply forms client-side, so field enumeration needs the browser panel even when the JD text itself is fetchable.
    - Login-walled form: say so explicitly in `## Fields` instead of pretending completeness.
    - Write `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md` per the note contract below.
 8. **Log.** Append the run entry per the template in `brain/run-log.md`: status, window anchor, credits per tier, batch outcomes, cache state, result counts, drafted count, capability changes.
@@ -90,6 +92,13 @@ Reserve: keep at least 40 credits per month unspent for failure re-runs and hot 
 ## Application policy
 
 Version 1 does NOT submit anything. Submission becomes possible only when both boundaries at the top are decided by the user, and even then only for notes the user moved to `status: approved` in `index.base`.
+
+## Free supplements (OFF until the user asks)
+
+Zero SerpAPI credits, parsed during runs when enabled here:
+
+- Hacker News monthly "Who's hiring" thread, scanned for the keyword set.
+- Remotive public API, filtered by the role and remote preferences.
 
 ## Notifications
 

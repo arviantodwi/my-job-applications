@@ -37,4 +37,6 @@ rippling.com
 snaphunt.com
 allremote.jobs
 myworkdayjobs.com
+20byte.com
+eternaindonesia.com
 ```
