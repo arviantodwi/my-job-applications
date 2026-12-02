@@ -36,7 +36,7 @@ While site scope is UNDECIDED: discovery, dedupe, scoring and drafting all proce
 Execute in order. If a step fails hard, log status `failed` with the error, notify, and stop. A failed run leaves the window anchor untouched so the next run covers the gap.
 
 1. **Date and window.** Check the current date. Read `brain/run-log.md`: the window anchor is the date of the last entry whose status is `success` or `partial`. No entries yet: first run, window is all time.
-2. **Cache check.** `md5sum sites.md`, compare against the hash in the `brain/batches.md` header. Regenerate when: hash differs, cache missing or unparsable, or the cached batch size differs from `batch size: 6` below. On regenerate: re-cut batches from the current list in list order, preserve existing capability rows for surviving domains, drop rows for removed domains. Cache regeneration happens before any SerpAPI call.
+2. **Cache check.** `md5sum sites.md`, compare against the hash in the `brain/batches.md` header. Regenerate when: hash differs, cache missing or unparsable, or the cached batch size differs from `batch size: 3` below. On regenerate: re-cut batches from the current list in list order, preserve existing capability rows for surviving domains, drop rows for removed domains. Cache regeneration happens before any SerpAPI call.
 3. **Capability fill.** Any listed domain with no capability row: detect cheaply. Known vendor table first, then plain fetch probes of the vendor's known endpoint shapes. Record mode (`json` or `browser`), endpoint hint, date. Zero SerpAPI credits. A wrong `json` guess self-corrects at first harvest use: flip the row, log the flip.
 4. **Core sweep.** For every batch, one SerpAPI request: `engine=google`, page 1, query exactly as assembled in `brain/batches.md`. No date filter in the query.
 5. **Triage each result, in order, stop at first reject.**
@@ -56,19 +56,20 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
 
 Spend in tier order. Before each tier, check the month estimate in the run log would not cross the ceiling.
 
-1. Core sweep: page 1 of every batch. Cost equals batch count. Mandatory, never skipped for budget.
-2. Adaptive depth: one extra page for any batch whose page 1 produced new hits, at most 2 extra pages per run.
-3. Fresh variant: one extra request per run, alternating two modes across runs: (a) `tbs=qdr:w` on the batch order, catching fresh postings ranked deep in the unfiltered order; (b) a role-targeted query: the next batch in rotation plus one role family from `brain/profile.md` `## Role keywords`, built as `site:... (alias | alias) "remote" -staff -principal -lead -hybrid`, so each family gets a precision query roughly every 8 days. One credit either way.
+1. Core sweep: page 1 of every batch (6 batches at batch size 3). Mandatory, never skipped for budget. About 180 credits a month at daily cadence.
+2. Fresh variant: one request per run, alternating two modes across runs: (a) `tbs=qdr:w` on the batch order, catching fresh postings ranked deep in the unfiltered order; (b) a role-targeted query: the next batch in rotation plus one role family from `brain/profile.md` `## Role keywords`, built as `site:... OR site:... (alias | alias) "remote" -staff -principal -hybrid`, so each family gets a precision query roughly every 6 days. About 30 a month.
+3. Adaptive depth: one extra page for a batch whose page 1 produced 3 or more new hits, capped at 2 extra pages per WEEK. About 30 a month.
 4. Optional tiers, OFF until the user asks: weekly `google_jobs` probe; LinkedIn public-jobs discovery (discovery only, never apply).
 
-Reserve: keep at least 40 credits per month unspent for failure re-runs and hot weeks. A tier blocked by budget is skipped and noted in the run log. If two consecutive weeks end with drafts under the cap and reserve untouched, propose to the user that depth increase.
+Failed runs cost no re-run credits: the window anchors to the last successful run, so the next daily run simply covers the gap. The plan lands near 240 of the 250 monthly ceiling; when a week runs hot, the depth tier drops first, then the variant tier.
 
 ## SerpAPI mechanics
 
 - Engine is `google`, organic. Not `google_jobs`: the site-scoped search is the discovery engine.
-- Base query text lives in `sites.md` under `## Query`. Batch query = batch `site:` operators plus the base query, space separated.
+- Base query text lives in `sites.md` under `## Query`. Batch query: the batch's `site:` operators OR-joined, then the base query. Verified 2026-12-02: three OR-joined `site:` operators are honored exactly (10 of 10 results on-domain); six stacked ones made Google drop the filters and return aggregator junk; AND-joined ones return zero results.
+- Transport: GET `search.json` with query params. POST to `/search` returns 404.
 - Pagination: `next_page_token` from `serpapi_pagination`. The `start` offset is discontinued.
-- Batch size 6: keeps the full query under Google's roughly 32-term truncation cliff.
+- Batch size 3, schema 2: sized to the verified stacking limit, not the word limit.
 - `hl=en`. `gl`: leave unset until the profile decides a region.
 
 ## Draft note contract
