@@ -1,0 +1,40 @@
+# Sites to query
+
+This file is yours. The run agent reads it and keeps `brain/batches.md` (a generated cache) in sync with it.
+
+Rules:
+
+- One domain per line inside the block below. Blank lines and `#` comments are ignored.
+- Add new sites at the BOTTOM of the list, that keeps every existing batch stable.
+- No capability tags needed: the agent detects json/browser automatically and records the result in `brain/batches.md`.
+- Never edit `brain/batches.md` by hand.
+
+## Query
+
+Text appended after the `site:` operators of every batch. Note: Google cannot negate date operators, so the old `-after:2025-03-20` did nothing and was dropped. Freshness comes from the run cadence plus dedupe, not from the query.
+
+```
+(engineer | developer) "remote" -staff -principal -lead -hybrid
+```
+
+## List
+
+```
+greenhouse.io
+lever.co
+jobs.ashbyhq.com
+app.dover.io
+freshteam.com
+apply.workable.com
+recruitee.com
+notion.site
+join.com
+keka.com
+smartrecruiters.com
+breezy.hr
+zohorecruit.com
+rippling.com
+snaphunt.com
+allremote.jobs
+myworkdayjobs.com
+```

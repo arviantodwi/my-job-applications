@@ -1,0 +1,43 @@
+filters:
+  and:
+    - file.inFolder("drafts")
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - 'status != "submitted"'
+        - 'status != "rejected"'
+        - 'status != "expired"'
+    order:
+      - company
+      - role
+      - status
+      - score
+      - found
+      - deadline
+      - magic_word
+    sort:
+      - property: found
+        direction: DESC
+  - type: table
+    name: All
+    order:
+      - company
+      - role
+      - status
+      - ats
+      - found
+      - url
+    sort:
+      - property: found
+        direction: DESC
+  - type: kanban
+    name: Pipeline
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - company
+      - role
+      - found
