@@ -29,7 +29,7 @@ While site scope is UNDECIDED: discovery, dedupe, scoring and drafting all proce
 
 ## Schedule
 
-- Every 2 days at 22:00, fresh session, working directory above. Cron: `0 22 */2 * *`. Month-end parity quirks are harmless because run windows anchor to the run log, not the calendar.
+- Daily at 22:00, fresh session, working directory above. Cron: `0 22 * * *`. Run windows anchor to the run log, not the calendar, so a missed run is self-healing.
 
 ## Run flow
 
@@ -43,7 +43,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
    - Dedupe: canonicalize the result URL (strip tracking params), compare against every `url:` in `drafts/**` frontmatter and the seen-list in the run log. Fallback fingerprint: company plus title hash.
    - Hard rejects: no real employer page (via-only aggregator result), posting open longer than 4 weeks per the JD page, location not remote, obvious spam or duplicated post.
    - Seen before: log as skipped, no further work.
-6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md`, its `## Role keywords` map (title matched per the normalization rule there, family recorded as `role_family`) and the stack emphasis: react, typescript, tailwind, remote. A title matching no role family scores low and is usually skipped. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
+6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md`, its `## Role keywords` map (title matched per the normalization rule there, family recorded as `role_family`) and the stack emphasis: react, typescript, tailwind, remote. A title matching no role family scores low and is usually skipped. Lead-titled roles are the exception to exclusion: they are scored only when the JD shows hands-on daily coding and a small team (startup or early scale); otherwise they are logged as skipped. Staff and principal titles are always skipped. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
 7. **Draft.** For each drafted posting:
    - Fetch the full JD page (webfetch first; browser panel when JS-heavy).
    - When the apply form is publicly reachable: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Observed 2026-12-02: newer Greenhouse boards render apply forms client-side, so field enumeration needs the browser panel even when the JD text itself is fetchable.

@@ -148,5 +148,5 @@ A title matching any alias of a family belongs to that family; the family label 
 
 - remote only: yes, remote only for now
 - roles in scope: the four families in `## Role keywords` above; stack emphasis especially React, TypeScript and Tailwind
-- roles excluded: staff, principal, lead, hybrid
+- roles excluded: staff, principal, hybrid (lead is not excluded: scored per the lead gate in `brain/pipeline.md`)
 - cover letter tone: semi-casual and friendly, a warm colleague and helpful peer. Never use em dashes. Write like a competent non-native English speaker, around a 7 out of 10 grammar feel: natural, direct, simple sentence structures, not overly polished native copywriting.
