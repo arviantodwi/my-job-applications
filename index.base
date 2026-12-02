@@ -6,9 +6,9 @@ views:
     name: Active
     filters:
       and:
-        - 'status != "submitted"'
-        - 'status != "rejected"'
-        - 'status != "expired"'
+        - status != "submitted"
+        - status != "rejected"
+        - status != "expired"
     order:
       - company
       - role
@@ -35,7 +35,7 @@ views:
   - type: kanban
     name: Pipeline
     groupBy:
-      property: note.status
+      property: status
       direction: ASC
     order:
       - company

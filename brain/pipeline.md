@@ -102,5 +102,5 @@ Zero SerpAPI credits, parsed during runs when enabled here:
 ## Notifications
 
 - Drafts written: notify with the count.
-- Run failed: notify with the error.
+- Run failed or blocked: notify with the error, including an inability to write caused by read-only or Plan mode.
 - Nothing else.
