@@ -135,6 +135,7 @@ A GitHub application that works in the Pull Request interface with an AI agent a
 ## Resume
 
 - resume file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-cv.pdf` (drop the PDF here; kept out of git via `.git/info/exclude`; plain descriptive filename so it looks right as an attachment)
+- resume public link: https://drive.google.com/file/d/1_RtqyDn0MbZurlo5uGD2i3mo7lt3U6lt/view?usp=sharing (public Google Drive copy; use when an application asks for a CV link instead of a file attachment)
 - certifications file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-certs.pdf` (single PDF with digital copies of certificates; used when a form asks for certifications; kept out of git)
 - variants: frontend-focused; this CV also includes full-stack experience
 
