@@ -8,6 +8,7 @@ Version 1, scaffolded 2026-12-02.
 
 - Root: `/home/arvi/Job Applications`. Every run executes with this as its working directory.
 - `sites.md` (root): the user's site list and base query. The only user-owned search config.
+- `.opencode/commands/jd.md` (hidden dir at root): the manual checker, invoked as `/jd <url(s)>` in any session of this project. Runs the same pipeline on pasted postings with no sweep and no credits; `agent: build` is pinned in its frontmatter. Manual entries in the run log never change the run window anchor.
 - `index.base` (root): Obsidian Base over `drafts/`. The user's review surface.
 - `drafts/YYYY-MM/`: one note per posting. Create the month folder when the first note of that month is written.
 - `brain/batches.md`: GENERATED cache: query batches plus the capability and vendor table. Never hand-edited; see the cache rules below.

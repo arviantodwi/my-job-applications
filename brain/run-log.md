@@ -19,6 +19,18 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 
 ## Entries
 
+## Manual check template (copy, fill, append; never changes the run window anchor)
+
+```
+## Manual check — YYYY-MM-DD HH:mm
+- url: <original URL the user gave>
+- resolved: <canonical ATS posting url, or "unresolved: what was used instead">
+- outcome: drafted | skipped (reason) | failed (reason)
+- score: N (role_family: <family or none>)
+- avoided-field match: none | <family + matched keyword>
+- notes: anything odd (login-walled, paywalled, age, multi-step form)
+```
+
 ## Run 001 — 2026-12-02 22:00
 - status: blocked
 - window: all time (first run)
