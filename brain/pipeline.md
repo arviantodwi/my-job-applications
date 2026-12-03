@@ -39,11 +39,12 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
 4. **Core sweep.** For every batch, one SerpAPI request: `engine=google`, page 1, query exactly as assembled in `brain/batches.md`. No date filter in the query.
 5. **Triage each result, in order, stop at first reject.**
    - Dedupe: canonicalize the result URL (strip tracking params), compare against every `url:` in `drafts/**` frontmatter and the seen-list in the run log. Fallback fingerprint: company plus title hash.
+   - Avoid gate, pre-fetch: match title, company name and ATS slug against `brain/profile.md` `## Avoided fields` (same matching rule as role keywords). Any match: hard skip, logged as `avoided field: <family>`, no fetch, no scoring.
    - Hard rejects: no real employer page (via-only aggregator result), posting open longer than 4 weeks per the JD page, location not remote, obvious spam or duplicated post.
    - Seen before: log as skipped, no further work.
 6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md`, its `## Role keywords` map (title matched per the normalization rule there, family recorded as `role_family`) and the stack emphasis: react, typescript, tailwind, remote. A title matching no role family scores low and is usually skipped. Lead-titled roles are the exception to exclusion: they are scored only when the JD shows hands-on daily coding and a small team (startup or early scale); otherwise they are logged as skipped. Staff and principal titles are always skipped. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
 7. **Draft.** For each drafted posting:
-   - Fetch the full JD page (webfetch first; browser panel when JS-heavy).
+   - Fetch the full JD page (webfetch first; browser panel when JS-heavy), then run the post-fetch avoid gate on the full JD text against `## Avoided fields`: a match here hard-skips the same way, before any scoring or writing (suppliers in particular hide behind neutral names).
    - When the apply form is publicly reachable: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Observed 2026-12-02: newer Greenhouse boards render apply forms client-side, so field enumeration needs the browser panel even when the JD text itself is fetchable.
    - Login-walled form: say so explicitly in `## Fields` instead of pretending completeness.
    - Write `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md` per the note contract below.

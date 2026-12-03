@@ -11,7 +11,7 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - credits: core X, depth X, variant X, total X — month estimate X/250
 - batches: B1 ok/failed, B2 ok/failed, B3 ok/failed
 - cache: unchanged | rebuilt (reason)
-- results: N new, N seen-before, N rejected (stale N, spam N, non-remote N)
+- results: N new, N seen-before, N avoided-field, N rejected (stale N, spam N, non-remote N)
 - drafted: N (cap 8, target 6)
 - capability changes: domain -> mode (reason), or none
 - notes: anything odd worth remembering

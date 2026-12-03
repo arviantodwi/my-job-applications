@@ -145,6 +145,22 @@ Matching rule for the runner: lowercase the title, strip spaces, hyphens and per
 
 A title matching any alias of a family belongs to that family; the family label is written into the draft frontmatter as `role_family`. A title matching no family scores accordingly and is usually skipped.
 
+## Avoided fields
+
+Postings matching any family below are hard-skipped at triage, logged as `avoided field: <family>`, and never reach scoring or drafting. Matching rule: same as `## Role keywords` (lowercase, strip punctuation, whole-token sequences). Phrase-bound entries are deliberate: bare tokens like "slot", "bet", "stake", "binary" and "adult" would false-hit "interview slots", "better", "stakeholder", "binary search" and "adult learners", and a false positive here silently deletes a real job.
+
+- i-gaming (operators, suppliers, gambling-adjacent): casino, poker, bingo, lottery, lotto, togel, judi, taruhan, sportsbook, bookmaker, igaming, i-gaming, gambling, RNG, keno, rummy, slot game, slot provider, slot gacor, live casino, live dealer, betting odds, sports betting, betting exchange, fantasy sports, daily fantasy, sweepstake, social casino, crypto casino, crash game, esports betting, virtual sports
+- i-gaming brands: Pragmatic Play, PG Soft, Pocket Games, Habanero, Spadegaming, Playtech, CQ9, JILI, Joker123, Joker Gaming, Sbobet, IBCBet, Maxbet, Asia Gaming, Dream Gaming, WM Casino, 1xBet, Bet365, Betsson, NetEnt, Microgaming, Evolution Gaming, stake.com, pinnacle.bet
+- adult: adult content, adult industry, adult entertainment, adult site, adult dating, cam site, camgirl, escort, OnlyFans, NSFW, XXX
+- mlm-pyramid: mlm, Amway, Herbalife, Oriflame, multi-level marketing, network marketing, pyramid scheme, downline, upline, binary plan, binary compensation
+- predatory-lending: pinjol, pinjaman online, payday loan, payday lending, cash advance, quick loan, no credit check, loan shark
+
+### Learned (by the runner)
+
+The runner appends obvious misses here with the date it learned them. Everything else above is yours to edit.
+
+(nothing learned yet)
+
 ## Preferences
 
 - remote only: yes, remote only for now
