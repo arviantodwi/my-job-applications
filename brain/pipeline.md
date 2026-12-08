@@ -22,14 +22,14 @@ Version 1, scaffolded 2026-12-02.
 
 ## Boundaries: SET (2026-12-02)
 
-Both decisions are made. Discovery, dedupe, scoring and drafting proceed normally, and the submit stage is armed but passive: nothing submits until the user moves a note to `status: approved` in `index.base`.
+Both decisions are made. Discovery, dedupe, scoring and drafting proceed normally. The runner never submits: the user applies manually and moves notes through the status lifecycle (see `## Status lifecycle`).
 
 - Site scope for applying: company ATS and career pages only, meaning the ATS domains listed in `sites.md`. No LinkedIn or Indeed, no other portals, no login sharing; the browser profile stays credential-free.
 - Resume and profile source: `brain/profile.md` for all text data (the user's supplied CV text); `brain/arvianto-wicaksono-cv.pdf` for resume uploads; `brain/arvianto-wicaksono-certs.pdf` for certification uploads when a form asks. Both PDFs are excluded from git via `.git/info/exclude` and both are present in the workspace as of 2026-12-02.
 
 ## Schedule
 
-- Daily at 22:00, fresh session, working directory above. Cron: `0 22 * * *`. Run windows anchor to the run log, not the calendar, so a missed run is self-healing.
+- Weekdays (Mon to Fri) at 22:00, fresh session, working directory above. Cron: `0 22 * * 1-5` (weekend runs removed on 2026-12-05; the Friday-to-Monday gap is covered by the self-healing window). Run windows anchor to the run log, not the calendar, so a missed run is self-healing.
 
 ## Run flow
 
@@ -42,6 +42,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
 5. **Triage each result, in order, stop at first reject.**
    - Dedupe: canonicalize the result URL (strip tracking params), compare against every `url:` in `drafts/**` frontmatter and the seen-list in the run log. Fallback fingerprint: company plus title hash.
    - Avoid gate, pre-fetch: match title, company name and ATS slug against `brain/profile.md` `## Avoided fields` (same matching rule as role keywords). Any match: hard skip, logged as `avoided field: <family>`, no fetch, no scoring.
+   - Blocked companies: match the company name (normalized) against `brain/profile.md` `## Blocked companies`. A match: hard skip, logged as `blocked company: <name>`, no fetch, no scoring.
    - Hard rejects: no real employer page (via-only aggregator result), posting open longer than 4 weeks per the JD page, location not remote, obvious spam or duplicated post.
    - Seen before: log as skipped, no further work.
 6. **Fit pass.** One batched model pass scoring survivors 0 to 10 against `brain/profile.md`, its `## Role keywords` map (title matched per the normalization rule there, family recorded as `role_family`) and the stack emphasis: react, typescript, tailwind, remote. A title matching no role family scores low and is usually skipped. Lead-titled roles are the exception to exclusion: they are scored only when the JD shows hands-on daily coding and a small team (startup or early scale); otherwise they are logged as skipped. Staff and principal titles are always skipped. Rank. Cap drafts per run at 8, target 6. Log everything below the cap as skipped with its score.
@@ -57,31 +58,46 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
 
 Spend in tier order. Before each tier, check the month estimate in the run log would not cross the ceiling.
 
-1. Core sweep: page 1 of every batch (6 batches at batch size 3). Mandatory, never skipped for budget. About 180 credits a month at daily cadence.
-2. Fresh variant: one request per run, alternating two modes across runs: (a) `tbs=qdr:w` on the batch order, catching fresh postings ranked deep in the unfiltered order; (b) a role-targeted query: the next batch in rotation plus one role family from `brain/profile.md` `## Role keywords`, built as `site:... OR site:... (alias | alias) "remote" -staff -principal -hybrid`, so each family gets a precision query roughly every 6 days. About 30 a month.
-3. Adaptive depth: one extra page for a batch whose page 1 produced 3 or more new hits, capped at 2 extra pages per WEEK. About 30 a month.
+1. Core sweep: page 1 of every batch (7 batches, batch size 3). Mandatory, never skipped for budget. About 7 credits a run, roughly 155 to 175 a month at weekday cadence. Includes the zero-result retry: an empty batch is re-sent once after a short pause, at most 2 retries per run, because empty answers are usually transient Google hiccups while the credit is billed.
+2. Fresh variant: one request per run, alternating three modes across runs: (a) `tbs=qdr:w` on the batch order, catching fresh postings ranked deep in the unfiltered order; (b) a role-targeted query: the next batch in rotation plus one role family from `brain/profile.md` `## Role keywords`, built as `site:... OR site:... (alias | alias) "remote" -staff -principal -hybrid`; (c) a worldwide probe, trial starting 2026-12-08: the next batch plus `"worldwide" OR "anywhere" OR "work from anywhere"`. Mode (c) is kept only if a week of runs shows it raising the drafted count rather than returning different junk.
+3. Adaptive depth: one extra page for a batch whose page 1 produced 3 or more new hits, capped at 2 extra pages per week. Re-enabled on 2026-12-08 by the pagination fix below; it had been dead for four runs.
 4. Optional tiers, OFF until the user asks: weekly `google_jobs` probe; LinkedIn public-jobs discovery (discovery only, never apply).
 
-Failed runs cost no re-run credits: the window anchors to the last successful run, so the next daily run simply covers the gap. The plan lands near 240 of the 250 monthly ceiling; when a week runs hot, the depth tier drops first, then the variant tier.
+Failed runs cost no re-run credits: the window anchors to the last successful run, so the next weekday run simply covers the gap. The plan lands near 175 to 200 of the 250 monthly ceiling; when a week runs hot, the depth tier drops first, then the variant tier.
 
 ## SerpAPI mechanics
 
 - Engine is `google`, organic. Not `google_jobs`: the site-scoped search is the discovery engine.
 - Base query text lives in `sites.md` under `## Query`. Batch query: the batch's `site:` operators OR-joined, then the base query. Verified 2026-12-02: three OR-joined `site:` operators are honored exactly (10 of 10 results on-domain); six stacked ones made Google drop the filters and return aggregator junk; AND-joined ones return zero results.
 - Transport: GET `search.json` with query params. POST to `/search` returns 404.
-- Pagination: `next_page_token` from `serpapi_pagination`. The `start` offset is discontinued.
+- Pagination (corrected 2026-12-08): `engine=google` paginates with the `start` offset (page 2 is `start=10`) and reports `serpapi_pagination.next`. `next_page_token` is a `google_jobs`-only field; the earlier claim that `start` is discontinued applied to that engine, not this one, and it silently disabled the depth tier for four runs.
 - Batch size 3, schema 2: sized to the verified stacking limit, not the word limit.
 - `hl=en`. `gl`: leave unset until the profile decides a region.
 
 ## Draft note contract
 
 - Path: `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md`.
-- Frontmatter: `company`, `role`, `role_family` (from the profile's `## Role keywords` map; empty when none matched), `url` (canonical, the dedupe key), `ats`, `apply_url`, `source` (batch id), `found` (date), `score` (number), `status` (`draft` on creation; lifecycle: draft, approved, submitted, rejected, expired), `deadline`, `magic_word`, `submitted`, `confirmation`.
+- Frontmatter: `company`, `role`, `role_family` (from the profile's `## Role keywords` map; empty when none matched), `url` (canonical, the dedupe key), `ats`, `apply_url`, `source` (batch id or `manual`), `found` (date), `score` (number), `status` (`draft` on creation; see `## Status lifecycle`), `deadline`, `magic_word`, `submitted`, `confirmation`.
 - Body headings, fixed order, exact names: `Snapshot`, `Fit`, `Fields`, `Cover letter`, `Special instructions`, `Form notes`, `Log`.
 - `Fields`: every visible field in form order, one line each: `N. Label — type, required or optional — answer (source)`. Dropdown and radio answers use the exact option text the form shows. Cover letter textarea points at `## Cover letter`. File upload points at the profile resume reference. Screening questions are Fields entries. EEO and voluntary disclosure fields are always `TODO(you)`.
 - `Special instructions`: magic words and similar recruiter filters, verbatim quote, placement plan, done at draft time.
 - `Form notes`: form shape at draft time: login required or not, multi-step or single page, honeypot survey (hidden-in-HTML fields listed by name, instruction-trap fields quoted verbatim).
-- `Log`: in-note event trail: drafted by run N, later approval and submission events.
+- `Log`: in-note event trail: drafted by run N or `/jd`, later status changes.
+
+## Status lifecycle
+
+Canonical status set for draft notes, in kanban order. Only the user changes a status after `draft`; a run never does. The `approved` status was removed on 2026-12-08: submission is always the user's manual act, so there is no approval gate to track.
+
+| Status | Meaning |
+|---|---|
+| `draft` | Written, waiting for the user's review |
+| `submitted` | The user applied; `confirmation` records the link or `no auto-reply received as of <date>` |
+| `interviewing` | The employer replied; interviews in progress |
+| `offer` | Offer received |
+| `rejected` | The employer declined, explicitly or after interviews |
+| `ghosted` | No response after about 30 days |
+| `expired` | Posting closed or deadline passed before applying |
+| `scam` | Fraudulent posting; do not apply |
 - `TODO(you)` marks unknown personal facts. Grep-able during review, and it blocks submission forever until the user resolves it.
 
 ## Form interaction rules (law)
@@ -93,7 +109,9 @@ Failed runs cost no re-run credits: the window anchors to the last successful ru
 
 ## Application policy
 
-Submission is permitted only for notes the user moved to `status: approved` in `index.base`, only on company ATS pages within the `sites.md` domains, and only when every rule holds at apply time: visible fields only, no trap field filled, no `TODO(you)` left, no invented answer. Everything else stays draft. LinkedIn and Indeed, if ever read as public pages for discovery, are never filled or submitted.
+## Application policy
+
+The runner never fills or submits a form: the user applies manually, then sets `status: submitted` and records the confirmation link or, when nothing arrives, `no auto-reply received as of <date>`; a blank confirmation on a submitted note is a defect. The form interaction rules above stay in force for `/jd` form enumeration and any future automation, but nothing in this pipeline acts on them today. LinkedIn and Indeed, if ever read as public pages for discovery, are never filled or submitted.
 
 ## Free supplements (OFF until the user asks)
 

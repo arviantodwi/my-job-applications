@@ -7,8 +7,12 @@ views:
     filters:
       and:
         - status != "submitted"
+        - status != "interviewing"
+        - status != "offer"
         - status != "rejected"
+        - status != "ghosted"
         - status != "expired"
+        - status != "scam"
     order:
       - company
       - role
@@ -18,6 +22,8 @@ views:
       - deadline
       - magic_word
     sort:
+      - property: score
+        direction: DESC
       - property: found
         direction: DESC
   - type: table
@@ -37,7 +43,21 @@ views:
     groupBy:
       property: status
       direction: ASC
+    groupOrder:
+      - draft
+      - submitted
+      - interviewing
+      - offer
+      - rejected
+      - ghosted
+      - expired
+      - scam
     order:
       - company
       - role
       - found
+    sort:
+      - property: score
+        direction: DESC
+      - property: submitted
+        direction: DESC

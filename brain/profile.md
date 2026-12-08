@@ -1,6 +1,6 @@
 # Profile
 
-Application data for fit scoring and, when a note is approved, form filling. Facts below come from the CV attached in chat on 2026-12-04 (`Arvianto Dwi Wicaksono - Frontend Developer.pdf`), copied to `brain/arvianto-wicaksono-cv.pdf`; the certificates are at `brain/arvianto-wicaksono-certs.pdf`. Keep unknown values as `TODO(you)`; never infer or invent them.
+Application data for fit scoring and drafting. Facts below come from the CV attached in chat on 2026-12-04 (`Arvianto Dwi Wicaksono - Frontend Developer.pdf`), copied to `brain/arvianto-wicaksono-cv.pdf`; the certificates are at `brain/arvianto-wicaksono-certs.pdf`. Keep unknown values as `TODO(you)`; never infer or invent them.
 
 ## Identity
 
@@ -113,6 +113,29 @@ A GitHub application that works in the Pull Request interface with an AI agent a
 
 - University of Nurtanio, Bandung, Indonesia — Bachelor of Engineering in Software Engineering, August 2014–November 2019
 
+## Manual overrides
+
+User-owned. `/profile` never edits this section. It is read after CV extraction and applied last, so these values win over anything the CV says. Dates are ISO (`YYYY-MM-DD`) or `present`; the runner formats them to whatever a form asks. Seeded from the Zenlaw form PDF on 2026-12-08; confirm or correct.
+
+### Employment dates (exact)
+
+| Company | Role | Start | End |
+|---|---|---|---|
+| Reactive | Full-Stack Developer | 2026-02-02 | present |
+| Wonderslab | Frontend Developer | 2025-12-01 | 2026-01-16 |
+| Automata Network | Frontend Developer | 2021-08-02 | 2025-04-18 |
+| FireNSpec | Junior Frontend Developer | 2019-11-04 | 2020-03-27 |
+
+### Education dates (exact)
+
+| Institution | Start | End |
+|---|---|---|
+| University of Nurtanio | 2014-08-04 | 2019-11-22 |
+
+### Other overrides
+
+- GPA: 3.2/4.0
+
 ## Certifications
 
 - Python Essential Learning, LinkedIn Learning — September 2025
@@ -172,3 +195,23 @@ The runner appends obvious misses here with the date it learned them. Everything
 - roles in scope: the four families in `## Role keywords` above; stack emphasis especially React, TypeScript and Tailwind
 - roles excluded: staff, principal, hybrid (lead is not excluded: scored per the lead gate in `brain/pipeline.md`)
 - cover letter tone: semi-casual and friendly, a warm colleague and helpful peer. Never use em dashes. Write like a competent non-native English speaker, around a 7 out of 10 grammar feel: natural, direct, simple sentence structures, not overly polished native copywriting.
+
+## Application preferences
+
+Derived from how the first applications were actually sent (2026-12-03 to 2026-12-08):
+
+- Channels accepted: ATS web forms and plain email applications (career@ addresses) are both fine.
+- Assessments: coding tests and take-home steps are acceptable (Desent's step 2 is a coding test; submitted anyway).
+- Portfolio dossier: no prepared dossier file exists. When a posting asks for one, answer with the portfolio URL and an offer to send samples on request.
+- CV link: when a form asks for a link instead of an attachment, use the Drive link in `## Resume`.
+
+## Drafting guardrails
+
+- Never claim remote work earlier than November 2019. The earliest remote role is FireNSpec (Nov 2019); a cover letter claiming "remote since late 2018" was caught in review on 2026-12-04.
+- Employment dates in prose stay month and year; exact dates live in `## Manual overrides` and win over anything else.
+
+## Blocked companies
+
+Company-level skip list, checked at the pre-fetch gate in triage. Matching: normalized company name.
+
+- Zenlaw (scam, marked by the user on 2026-12-08): do not apply, do not draft.
