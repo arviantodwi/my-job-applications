@@ -28,6 +28,7 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - outcome: drafted | skipped (reason) | failed (reason)
 - score: N (role_family: <family or none>)
 - avoided-field match: none | <family + matched keyword>
+- source: /jd | /jdp (panel)
 - notes: anything odd (login-walled, paywalled, age, multi-step form)
 ```
 
@@ -188,3 +189,21 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - drafted: 0 (cap 8, target 6)
 - capability changes: none (all 20 domains already had a row; no probes needed)
 - notes: Variant mode (b), B3 + software-developer (10 organic, all seen/stale/Hungary-only/Philippines-only/US-clearance/closed). Depth tier ran for the first time in the new week: B3 page 2 and B4 page 2 bought 20 rows, all stale/seen/no-family/US-only except ELITEBRAIN (fresh US contract, AI-evaluation work, scored 3, below bar). B1 answered zero results twice (initial plus allowed retry); B2-B7 all returned 9-10 organics, so the run continued. Wellfound capture exit 0, 16 listings; detail fetches for the 3 fresh frontend-titled cards: StackBlitz Lead Front-End Engineer looked 4 days old on Wellfound but the Greenhouse posting 4119868009 is 404 and the board redirects with error=true, so closed; Taskade is US/Singapore-only and JSON-LD datePosted 2026-03-09; Venon Solutions SharePoint/Front-End contract is 100% remote but requires 5+ years mandatory SharePoint Online/SPFx absent from the profile, scored 4, below bar. Other near misses: KFS GROUP Full Stack (React/Vite/TypeScript/Tailwind, exact stack match) is Hungary-only and 49 days old; Unique Engineering Senior Software Engineer is fresh 2026-12-12 but US-only with Angular/Python/Java. Chia Network posting is archived (careers page says no open roles, job board says no longer accepting applications). No drafts this run.
+
+## Manual check — 2026-12-15 02:05
+- source: /jdp
+- url: https://wellfound.com/jobs?job_listing_slug=5314677-software-engineer-full-stack
+- resolved: https://holyalgorithm.app/careers#full-stack-engineer (employer careers page; no ATS board; apply by email to hello@holyalgorithm.app with subject "Software Engineer, Full-Stack", or via the Wellfound one-question apply modal)
+- outcome: drafted
+- score: 9 (role_family: fullstack-developer)
+- avoided-field match: none
+- notes: Software Engineer, Full-Stack at Holy Algorithm. Wellfound page was login-walled, user logged in through the shared panel tab; canonical job URL is wellfound.com/jobs/5314677-software-engineer-full-stack. Posted about 1 day ago (Wellfound "POSTED YESTERDAY", approx). Fully remote, anywhere in the world, full-time, $140k a year USD. Submission requirement (not a magic word): send an app or site built plus one thing to change first in Holy Algorithm; both are covered in the drafted cover letter. Wellfound modal has only one textarea, no CV upload, no EEO, no honeypot or bot-trap fields in the rendered snapshot.
+
+## Manual check — 2026-12-15 02:45
+- source: /jdp
+- url: https://wellfound.com/jobs?job_listing_slug=5243802-software-developer-clone
+- resolved: https://wellfound.com/jobs/5243802-software-developer-clone (Wellfound posting by SWARA; no ATS board or live employer page for this role, draft from Wellfound content; slug really ends in "-clone", non-clone URL is 404)
+- outcome: drafted
+- score: 6 (role_family: software-developer)
+- avoided-field match: none
+- notes: Software Developer at SWARA. Given URL redirected to the logged-out Wellfound home page; direct /jobs/5243802-software-developer-clone rendered publicly and the guest Quick Apply modal opened without login. JSON-LD datePosted 2026-12-08, about 7 days old. Remote only, everywhere, $80k to $90k USD plus 5% to 10% equity, visa sponsorship available, preferred timezones exclude UTC+7. Form asks US work authorization and H-1B sponsorship (profile answers No and Yes), desired salary and years of experience left TODO(you), and one textarea question covered by the drafted cover letter. No honeypot or trap fields; hidden file input is the normal resume control.
