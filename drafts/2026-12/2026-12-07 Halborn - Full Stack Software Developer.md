@@ -12,7 +12,7 @@ status: submitted
 deadline:
 magic_word:
 submitted: 2026-12-08
-confirmation: no auto-reply received as of 2026-12-08
+confirmation: email 2026-12-09 00:25
 ---
 
 ## Snapshot
@@ -60,3 +60,4 @@ None detected. The full JD text was scanned for recruiter filters and no "includ
 - 2026-12-07: drafted by run 004, score 9. Form left unenumerated because the browser panel was unavailable.
 - 2026-12-08: application submitted by the user on the Rippling apply page.
 - 2026-12-08: confirmation recorded as no auto-reply received; none arrived (reported by the user).
+- 2026-12-09 00:25: auto-reply from Halborn Inc received, confirming the application was received for "Full Stack Software Developer (Remote locations)".

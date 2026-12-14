@@ -9,7 +9,7 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - status: success | partial | failed
 - window: since YYYY-MM-DD (anchor from previous entry; "all time" on the first run)
 - credits: core X, depth X, variant X, total X — month estimate X/250
-- batches: B1 ok/failed, B2 ok/failed, B3 ok/failed
+- batches: B1 ok/failed ... B7 ok/failed
 - cache: unchanged | rebuilt (reason)
 - results: N new, N seen-before, N avoided-field, N rejected (stale N, spam N, non-remote N)
 - drafted: N (cap 8, target 6)
@@ -128,3 +128,63 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - drafted: 0 (cap 8, target 6)
 - capability changes: none (all 19 domains already had a row; no probes needed)
 - notes: first zero-draft sweep. Variant mode (b): B2 + fullstack-developer returned 10 organic results, only Huzzle (staffing matcher) and Ottimate (LATAM-only) on-domain, both fail gates. Depth tier unusable for a fourth run: no next_page_token on any page 1, so 0 depth credits. B4 answered zero results (billed); B2 and B7 worked after their zero-result runs. Closest misses: TENEX Senior Software Engineer - REMOTE (live, but Ashby JSON-LD datePosted 2026-10-19 = 50 days and applicantLocationRequirements United States), Remolite Software Engineer via join.com (fresh 2026-11-27, TypeScript/React/Next.js/Supabase on Cloudflare Workers, but remote US-only), Field Materials Senior Frontend (Cluj/Bucharest), Surefront Lead Frontend (LA preferred, "remote to start then CA"), D2B AP Full-Stack (Workable published 2026-01-28). Holepunch Senior Node (2025-11-26) and all Tether recruitee postings (2026-09-23 to 2026-10-15) are stale. Hummingbird's B1 hit 6142197004 now redirects to the board with error=true, so it is closed, not remote.
+
+## Run 006 — 2026-12-09 22:00
+- status: success
+- window: since 2026-12-07 (anchor from run 005, success)
+- credits: core 9, depth 2, variant 1, total 12 — month estimate 47/250
+- batches: B1 ok, B2 ok (0 results, retried 0), B3 ok, B4 ok, B5 ok (0 results, retry cap spent), B6 ok, B7 ok (0 results, retried 0)
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 19 domains, 7 batches, batch size 3)
+- results: 39 reviewed = 0 drafted, 3 seen-before, 8 aggregator-only, 7 stale, 18 non-remote, 2 principal-level skip, 1 below bar (internship)
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 19 domains already had a row; no probes needed)
+- notes: second consecutive zero-draft sweep. Zero-result retries used on B2 and B7 (both 0 again); B5 left at 0 because the 2-retry cap was spent. Depth tier ran for the first time under the start=10 pagination fix: B1 page 2 and B6 page 2 both returned 0 results, so the depth credits bought nothing (2/2 weekly pages used). Variant mode (c), worldwide probe on B3, returned 0 results (billed). Closest misses: Mitratech Senior Software Engineer (Python) and Weedmaps Senior Software Engineer are live and remote-first but US-only, and Weedmaps is an unusually good stack match (TypeScript, React, React Native, AI coding agents) if the user ever wants to test a US-employer relocation path; Prelim Software Engineer, Product is US-only and stale (published 2026-08-31). All Tether postings are now stale: the AgenticOps fullstack role (2026-10-15) is the only new Tether URL and is 55 days old. NinjaHoldings Software Engineer (breezy) published 2026-09-08, 92 days, Ruby on Rails backend, stale. Nextcloud Back-end Engineer published 2026-03-26. B4 page 1 was almost entirely off-domain aggregator junk (ziprecruiter, glassdoor, handshake) despite the three-site OR form.
+
+## Run 007 — 2026-12-10 22:00
+- status: success
+- window: since 2026-12-09 (anchor from run 006, success)
+- credits: core 7, depth 0, variant 1, total 8 — month estimate 55/250
+- batches: B1 ok, B2 ok, B3 ok, B4 ok, B5 ok, B6 ok, B7 ok (no zero results, no retries)
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- results: 69 reviewed = 0 drafted, 15 seen-before, 11 aggregator-only, 26 non-remote, 17 below bar / no family (includes 1 internship and 1 client-undisclosed staffing contract)
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 20 domains already had a row; no probes needed)
+- notes: third consecutive zero-draft sweep, and geography is now the whole story: 26 of 69 results are scoped to the US, Canada, UK, Europe or LATAM. Variant mode (a), B3 + tbs=qdr:w, returned zero results (billed). Depth tier skipped: the 2-page weekly cap was already spent by run 006 on 2026-12-09. Closest misses: Restream Senior Frontend Engineer, posted through A-Players (Europe fully remote, React/TypeScript, small hands-on team, a near-exact profile match, but Europe-scoped) and Scouta via where-team.notion.site (full stack, remote-first with a Sydney office, but C#/.NET Core and Vue, no React or TypeScript, and no posting date anywhere). KiddieKredit NodeJS Senior (React/TS/AWS stack, $40 to $70 per hour) is limited to anyone within 3 hours of US EST; Ignitvio Software Engineer - Data & Automation is LATAM only despite paying $2k to $3k through Wise; SimpleSolutions AI Software Engineer is a US contract asking 10+ years. Affirm, Smartsheet, Invert, DomainTools, HireHawk, Bridge Intel, Blenderbox and Edfinity are all US-scoped, ENSEK is UK, and all 10 Workday hits are US-remote or clearance-gated, with two duplicate Leidos and two duplicate Motorola URLs inside B6. Notion boards do not render in the browser panel here (content CSP blocked), so the where-team JD was read with a Googlebot user agent. Zenlaw still appears in B2 and stays deduped and blocked. Note: sites.md holds 20 domains since teamtailor.com was added on 2026-12-08, so the "19 domains" in earlier cache lines is stale; the cache itself is fine (20 capability rows, 7 batches).
+
+## Run 008 — 2026-12-11 22:00
+- status: failed
+- window: since 2026-12-10 (anchor from run 007, success; untouched by this failure)
+- credits: core 7, depth 0, variant 0 (tier not reached), total 14 billed (7 core + 2 retries + 5 diagnostics) — month estimate 69/250
+- batches: B1 failed (0 results), B2 failed (0 results), B3 failed (0 results), B4 failed (0 results), B5 failed (0 results), B6 failed (0 results), B7 failed (0 results); retries B1 and B7 also 0
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- results: 0 reviewed (no organics returned by any query, so triage never ran)
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 20 domains already had a row; no probes needed)
+- notes: hard failure at the core sweep, not a real zero-draft day. All 7 batches answered "Google hasn't returned any results for this query" (`organic_results_state: Fully empty`, time_taken 0.1s). The allowed retries on B1 and B7 after a 75-second pause were also empty. Diagnosis: the fault is on SerpAPI's Google path, not the batch assembly. Evidence: a plain Google query with no operators returned 9 organics, while `site:greenhouse.io jobs` (no OR, no negation) returned 0, so any `site:` operator empties the response. The same site-scoped query through `engine=bing` returned 10 organics, so the account and API transport are fine. SerpAPI's status page carries an open incident "All requests returning empty results" (identified 2026-12-08, blamed on Google pagination changes) plus a long-running "Searches with advanced operators time out intermittently" (latest update 2026-12-08) and "[Google APIs] Performance degradation". No rate-limit pressure: Free Plan, 190 searches left, 250/hour. Run stopped before triage per the failed-step rule. Variant tier not spent. Next run resumes from the 2026-12-10 anchor and covers today's gap. If the Google path stays broken, the runbook's engine choice has to be revisited (Bing honored the site: query today).
+
+## Manual check — 2026-12-14 02:10
+- url: https://www.deel.com/careers/job/1946e291-2f42-4d70-9306-6582f6506b61/?source=linkedin
+- resolved: https://www.deel.com/careers/job/1946e291-2f42-4d70-9306-6582f6506b61/ (employer careers page; apply flow on https://jobs.deel.com/deel/job-details/1946e291-2f42-4d70-9306-6582f6506b61/application, Deel ATS with Ashby-derived fields)
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- notes: Senior Full Stack Engineer - EMEA. Board publish 2026-06-03 (194 days old, evergreen req) but JSON-LD datePosted 2026-11-04, so it was refreshed 40 days ago; is_listed true, no deadline. No explicit remote tag; 23 country locations with Indonesia included, JD says remote-first. Single-page form, no login, no cover letter field, no CAPTCHA, no honeypot or instruction-trap fields in the schema. Browser panel unavailable, so the field manifest comes from the form schema embedded in the page payload (rev 20) and the rendered DOM was not diffed. Gap: JD wants 8 years full-stack, CV states 6 years frontend.
+
+## Manual check — 2026-12-14 22:56
+- url: https://www.deel.com/careers/job/1946e291-2f42-4d70-9306-6582f6506b61/
+- resolved: https://www.deel.com/careers/job/1946e291-2f42-4d70-9306-6582f6506b61/ (same posting, same ashby_id, apply flow on jobs.deel.com)
+- outcome: skipped (duplicate of the draft written at 2026-12-14 02:10: drafts/2026-12/2026-12-14 Deel - Senior Full Stack Engineer - EMEA.md)
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- notes: re-checked at the user's request; page live, unchanged (posted 2026-06-03, 23 locations with Indonesia, $60k to $100k). Dedupe hit on canonical URL and run log; no new note, existing note's Log updated.
+
+## Run 009 — 2026-12-14 22:00
+- status: success
+- window: since 2026-12-10 (anchor from run 007, success; run 008 failed)
+- credits: core 8, depth 2, variant 1, total 11 — month estimate 80/250
+- batches: B1 failed (0 results, retried 0), B2 ok, B3 ok, B4 ok, B5 ok, B6 ok, B7 ok, W ok (16 listings captured)
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- results: 104 reviewed = 0 drafted, 44 seen-before, 22 below bar / no family (includes 3 internships, 3 no-family contract/US-only roles), 11 aggregator-only, 18 stale, 2 closed, 6 non-remote, 1 duplicate/spam, 0 avoided-field
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 20 domains already had a row; no probes needed)
+- notes: Variant mode (b), B3 + software-developer (10 organic, all seen/stale/Hungary-only/Philippines-only/US-clearance/closed). Depth tier ran for the first time in the new week: B3 page 2 and B4 page 2 bought 20 rows, all stale/seen/no-family/US-only except ELITEBRAIN (fresh US contract, AI-evaluation work, scored 3, below bar). B1 answered zero results twice (initial plus allowed retry); B2-B7 all returned 9-10 organics, so the run continued. Wellfound capture exit 0, 16 listings; detail fetches for the 3 fresh frontend-titled cards: StackBlitz Lead Front-End Engineer looked 4 days old on Wellfound but the Greenhouse posting 4119868009 is 404 and the board redirects with error=true, so closed; Taskade is US/Singapore-only and JSON-LD datePosted 2026-03-09; Venon Solutions SharePoint/Front-End contract is 100% remote but requires 5+ years mandatory SharePoint Online/SPFx absent from the profile, scored 4, below bar. Other near misses: KFS GROUP Full Stack (React/Vite/TypeScript/Tailwind, exact stack match) is Hungary-only and 49 days old; Unique Engineering Senior Software Engineer is fresh 2026-12-12 but US-only with Angular/Python/Java. Chia Network posting is archived (careers page says no open roles, job board says no longer accepting applications). No drafts this run.

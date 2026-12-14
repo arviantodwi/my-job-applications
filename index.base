@@ -57,7 +57,7 @@ views:
       - role
       - found
     sort:
-      - property: score
-        direction: DESC
       - property: submitted
+        direction: DESC
+      - property: score
         direction: DESC

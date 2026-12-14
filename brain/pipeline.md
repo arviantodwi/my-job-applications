@@ -24,7 +24,7 @@ Version 1, scaffolded 2026-12-02.
 
 Both decisions are made. Discovery, dedupe, scoring and drafting proceed normally. The runner never submits: the user applies manually and moves notes through the status lifecycle (see `## Status lifecycle`).
 
-- Site scope for applying: company ATS and career pages only, meaning the ATS domains listed in `sites.md`. No LinkedIn or Indeed, no other portals, no login sharing; the browser profile stays credential-free.
+- Site scope for applying: company ATS and career pages only, meaning the ATS domains listed in `sites.md`. No LinkedIn or Indeed, no other portals, no login sharing; the browser profile stays credential-free. Applying is always manual.
 - Resume and profile source: `brain/profile.md` for all text data (the user's supplied CV text); `brain/arvianto-wicaksono-cv.pdf` for resume uploads; `brain/arvianto-wicaksono-certs.pdf` for certification uploads when a form asks. Both PDFs are excluded from git via `.git/info/exclude` and both are present in the workspace as of 2026-12-02.
 
 ## Schedule
