@@ -8,4 +8,3 @@ Tracks the last profile sync. Only the CV sync routine writes this file.
 - certs sha256: 16d4059039edde4cc9e83342b272ffc985fd7e315feb028fe0122bf88259b6f0
 - last checked: 2026-12-04
 - source: iCloud: Arvianto Dwi Wicaksono - Frontend Developer.pdf (CV Resume/2026 folder)
-- model: opencode-go/gpt-6-luna
