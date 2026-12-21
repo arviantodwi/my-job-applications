@@ -1,13 +1,13 @@
 # Sites to query
 
-This file is yours. The run agent reads it and keeps `brain/batches.md` (a generated cache) in sync with it.
+This file is yours. The run agent reads it and keeps `brain/companies/batches.md` (a generated cache) in sync with it.
 
 Rules:
 
 - One domain per line inside the block below. Blank lines and `#` comments are ignored.
 - Add new sites at the BOTTOM of the list, that keeps every existing batch stable.
-- No capability tags needed: the agent detects json/browser automatically and records the result in `brain/batches.md`.
-- Never edit `brain/batches.md` by hand.
+- No capability tags needed: the agent detects json/browser automatically and records the result in `brain/companies/batches.md`.
+- Never edit `brain/companies/batches.md` by hand.
 
 ## Query
 
@@ -17,7 +17,7 @@ Text appended after the `site:` operators of every batch. Note: Google cannot ne
 (engineer | developer | SDE) "remote" -staff -principal -hybrid
 ```
 
-The `SDE` token exists so titles using the bare acronym still match the OR group. `lead` is deliberately not excluded here: lead roles are scored per the lead gate in `brain/pipeline.md` (hands-on coding and small team only). Role aliases beyond that live in `brain/profile.md` under `## Role keywords`: they drive title matching and the rotating role-targeted variant queries, not this base query.
+The `SDE` token exists so titles using the bare acronym still match the OR group. `lead` is deliberately not excluded here: lead roles are scored per the lead gate in `brain/pipeline.md` (hands-on coding and small team only). Role aliases beyond that live in `brain/profile/preferences.md` under `## Role keywords`: they drive title matching and the rotating role-targeted variant queries, not this base query.
 
 ## List
 

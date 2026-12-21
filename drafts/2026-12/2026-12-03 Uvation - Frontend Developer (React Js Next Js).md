@@ -76,5 +76,5 @@ None detected. The full JD has no magic word, codeword or instruction trap.
 
 ## Log
 
-- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no SerpAPI credits). Canonical URL is the posted Breezy page. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.
+- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no search credits). Canonical URL is the posted Breezy page. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.
 - 2026-12-05: application submitted by the user.

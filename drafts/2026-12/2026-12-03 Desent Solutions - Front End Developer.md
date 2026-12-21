@@ -90,5 +90,5 @@ None detected. The full JD and the form have no magic word, codeword or instruct
 
 ## Log
 
-- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no SerpAPI credits). Canonical URL is the company's own position page. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.
+- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no search credits). Canonical URL is the company's own position page. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.
 - 2026-12-05 06:57: application submitted manually by the user; confirmation email received. Coding test (step 2) pending on the user's side.

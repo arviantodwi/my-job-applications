@@ -82,5 +82,5 @@ No magic word or codeword appears in the posting.
 
 ## Log
 
-- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no SerpAPI credits). Source resolved to the company careers page; no aggregator involved. Avoid gate run on title, company and full JD text, no match.
+- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no search credits). Source resolved to the company careers page; no aggregator involved. Avoid gate run on title, company and full JD text, no match.
 - 2026-12-04 03:25: sent by the user, email to career@20byte.com with CV as a public Drive link. Review notes stood at send time: the "remote since late 2018" claim was unsupported by the profile (earliest recorded remote role is Nov 2019), and the page's portfolio dossier requirement was answered with the portfolio URL plus an offer to send samples rather than a dossier file.

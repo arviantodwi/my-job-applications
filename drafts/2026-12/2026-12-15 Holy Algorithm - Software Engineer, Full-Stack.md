@@ -36,7 +36,7 @@ Two live channels. The Wellfound in-app modal and the email route on the employe
 
 Wellfound apply modal (opened in the browser panel, one step, no extra login beyond the Wellfound session):
 
-1. Wellfound profile block (name, headline, experience, links) — profile summary, required — prefilled from the Wellfound account; the modal links to a preview ("Click here to verify how you will appear to recruiters"). Verify it matches `brain/profile.md` before sending; not readable from this session.
+1. Wellfound profile block (name, headline, experience, links) — profile summary, required — prefilled from the Wellfound account; the modal links to a preview ("Click here to verify how you will appear to recruiters"). Verify it matches `brain/profile/profile.md` before sending; not readable from this session.
 2. What interests you about working for this company? — textarea, question field (`#form-input--customQuestionAnswers[408747][answer]`), the only custom question — see `## Cover letter`
 
 Email route from the careers page (prefilled mailto, subject set by the page):

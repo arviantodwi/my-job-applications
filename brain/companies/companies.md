@@ -4,7 +4,7 @@ Registry of company boards the daily poller reads. One row per board.
 
 - The user can add rows by hand at any time. The weekly discovery run appends validated rows automatically.
 - Format: `| Company | Vendor | Slug | Added | Source |`
-- `Vendor` must be a key in `brain/vendors.md` (greenhouse, lever, ashby, workable, recruitee, smartrecruiters, breezy).
+- `Vendor` must be a key in `brain/companies/vendors.md` (greenhouse, lever, ashby, workable, recruitee, smartrecruiters, breezy).
 - `Slug` is the board identifier in the board URL: `jobs.ashbyhq.com/posthog` gives `posthog`, `boards.greenhouse.io/stripe` gives `stripe`, `tether.recruitee.com` gives `tether`.
 - Duplicate rows by vendor + slug are skipped. Dead boards (404 on two polls) move to `## Retired` with the date; never delete rows.
 
@@ -56,6 +56,23 @@ Registry of company boards the daily poller reads. One row per board.
 | Ninjaholdings | breezy | ninjaholdings | 2026-12-20 | disc 2026-12-20 |
 | Serious Development | breezy | serious-development | 2026-12-20 | disc 2026-12-20 |
 | Vetsez | breezy | vetsez | 2026-12-20 | disc 2026-12-20 |
+| Voodoo | ashby | voodoo | 2026-12-21 | disc-google 2026-12-21 |
+| BJAK | ashby | bjakcareer | 2026-12-21 | disc-google 2026-12-21 |
+| Bags.fm | ashby | bagsfm | 2026-12-21 | disc-google 2026-12-21 |
+| Singular | ashby | singular | 2026-12-21 | disc-google 2026-12-21 |
+| Back Market | ashby | backmarket | 2026-12-21 | disc-google 2026-12-21 |
+| HyperHug | ashby | hyperhug | 2026-12-21 | disc-google 2026-12-21 |
+| Sirius | ashby | thesirius | 2026-12-21 | disc-google 2026-12-21 |
+| Sensor Tower | ashby | sensor-tower | 2026-12-21 | disc-google 2026-12-21 |
+| Phonely | ashby | phonely | 2026-12-21 | disc-google 2026-12-21 |
+| Finvari | ashby | finvari | 2026-12-21 | disc-google 2026-12-21 |
+| Remarcable | ashby | remarcable-inc | 2026-12-21 | disc-google 2026-12-21 |
+| South Geeks | ashby | southgeeks | 2026-12-21 | disc-google 2026-12-21 |
+| Truelogic | ashby | truelogic | 2026-12-21 | disc-google 2026-12-21 |
+| Lingaro Group | lever | lingarogroup | 2026-12-21 | disc-google 2026-12-21 |
+| Xsolla | lever | xsolla | 2026-12-21 | disc-google 2026-12-21 |
+| Jobgether | lever | jobgether | 2026-12-21 | disc-google 2026-12-21 |
+| Lever Education | lever | leverdemo193 | 2026-12-21 | disc-google 2026-12-21 |
 
 ## Retired
 

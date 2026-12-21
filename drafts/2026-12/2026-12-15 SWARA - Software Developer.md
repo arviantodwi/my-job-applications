@@ -42,7 +42,7 @@ Live form: Wellfound guest Quick Apply modal on the job page. Single step. Field
 4. Confirm Password* — password, required — same, user-entered at apply time
 5. Set Your Location* — location combobox, required — "Yogyakarta, Indonesia" (profile)
 6. I'm open to work remotely — checkbox, optional — checked (profile: remote only)
-7. Years of experience* — dropdown, required — TODO(you) (profile states 6 years in frontend and 14 years in tech overall; total years in software development is marked TODO(you) in `brain/profile.md`)
+7. Years of experience* — dropdown, required — TODO(you) (profile states 6 years in frontend and 14 years in tech overall; total years in software development is marked TODO(you) in `brain/profile/extras.md`)
 8. Desired Salary* — number, required, placeholder "enter amount in USD" — TODO(you) (profile expectation "USD 4,000 to USD 5,500" with unit unspecified; the posting pays $80,000 to $90,000 a year, so the unit must be chosen by the user)
 9. US work authorization* — "Are you legally authorized to work in the United States?" — radio Yes/No, required — "No" (profile: Indonesian citizen, not eligible to work in another country without a visa)
 10. US work authorization* — "Do you or will you require sponsorship for a US employment visa (e.g. H-1B)?" — radio Yes/No, required — "Yes" (profile; the listing says visa sponsorship is available)
@@ -58,7 +58,7 @@ Answer for "What interests you about working for this company?" in the Wellfound
 
 Hi SWARA team,
 
-I have been on the job seeker side of this problem for a while, and I got tired of tabs, spreadsheets and ghost jobs. So I built my own version of what SWARA does: https://github.com/arviantodwi/my-job-applications. It is a job hunt pipeline that an AI agent runs from Markdown instructions. Every weekday evening it sweeps company ATS boards through Google (SerpAPI) inside a fixed monthly credit budget, caches each board's capability, then dedupes, filters and scores every posting from 0 to 10 against my CV profile. Only the ones that pass get a full draft note: fit analysis, the live apply form fields, a cover letter in my voice, and notes on anything odd in the form.
+I have been on the job seeker side of this problem for a while, and I got tired of tabs, spreadsheets and ghost jobs. So I built my own version of what SWARA does: https://github.com/arviantodwi/my-job-applications. It is a job hunt pipeline that an AI agent runs from Markdown instructions. Every weekday evening it reads company ATS boards from their public JSON feeds, then dedupes, filters and scores every posting from 0 to 10 against my CV profile. Only the ones that pass get a full draft note: fit analysis, the live apply form fields, a cover letter in my voice, and notes on anything odd in the form.
 
 The part I care about is the human in the loop. The agent never fills or submits a form. It flags login walls and waits for me to sign in, leaves personal answers as TODO(you), and keeps every action easy to audit in a markdown run log. It even caught that Deel's ATS was rejecting a role as a duplicate application and found the cloned listing with its own req id.
 

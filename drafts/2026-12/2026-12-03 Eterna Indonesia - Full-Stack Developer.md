@@ -101,7 +101,7 @@ No magic word or codeword appears in the posting.
 - Shape: six steps. Step 1 is Basic Information and Role. The intro screen lists the uploads; the CV and the 2-minute video are required.
 - Honeypot survey: step 1 shows no hidden or off-screen fields and no instruction-trap text. The "Other" citizenship input is disabled until that radio is picked, which is normal. The role picker and city select are standard popovers.
 - The 2-minute video is a hard requirement and cannot be answered from the profile. It stays `TODO(you)` and blocks submission.
-- Site scope: `eternaindonesia.com` is listed in `sites.md`, and `portal.eternaindonesia.com` is the same domain, so this application is inside the decided site scope.
+- Site scope: `eternaindonesia.com` is listed in `brain/companies/sites.md`, and `portal.eternaindonesia.com` is the same domain, so this application is inside the decided site scope.
 - Working hours are US Eastern, which from Yogyakarta means a late shift. Noted for the user's decision.
 
 ## Log

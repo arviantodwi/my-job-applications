@@ -73,10 +73,10 @@ None detected. The full JD has no magic word, codeword or instruction trap.
 - ATS: Teamtailor (sdg.teamtailor.com). Public, no login.
 - Shape: one modal form on the job page. Standard Teamtailor fields only.
 - Honeypot survey: no hidden or off-screen fields beyond the two standard hidden file inputs that back the visible upload controls. No instruction traps.
-- Boundary note: `sdg.teamtailor.com` is not in `sites.md`, so submission is out of scope under the application policy until the user adds the domain. The note stays draft.
+- Boundary note: `sdg.teamtailor.com` is not in `brain/companies/sites.md`, so submission is out of scope under the application policy until the user adds the domain. The note stays draft.
 - Remotavia listed the job as closed while the employer board is live. Recorded so a later check does not trust the aggregator's verdict over the source.
 - Age and remote status are annotations only, per the manual-check rules.
 
 ## Log
 
-- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no SerpAPI credits). Aggregator URL resolved to the employer's Teamtailor posting. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.
+- 2026-12-03 19:26: drafted by a manual /jd check (no sweep, no search credits). Aggregator URL resolved to the employer's Teamtailor posting. Avoid gate run on title, company and full JD text, no match. Form enumerated from the live page in the browser panel.

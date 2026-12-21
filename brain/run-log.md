@@ -57,7 +57,7 @@ Weekly discovery:
 - notes: the scheduled task inherited the user's default agent (Plan), so the runner correctly stopped before writing anything. Fix applied after the fact: task agent set to build. The runner's preflight also found the cache stale: sites.md had gained 20byte.com and eternaindonesia.com while the header hash was updated without regenerating batches, masking the change trigger. Cache rebuilt manually in build mode: 19 domains, 7 batches, capability rows seeded for the two new domains.
 
 ## Manual ledger — 2026-12-02
-- 3 credits spent on SerpAPI assembly validation tests (AND-join zero-result test, 6-site OR test, 3-site OR test), before the schedule existed.
+- 3 credits spent on search assembly validation tests (AND-join zero-result test, 6-site OR test, 3-site OR test), before the schedule existed.
 - Month estimate: 3/250 used.
 
 ## Manual check — 2026-12-03 19:26
@@ -175,7 +175,7 @@ Weekly discovery:
 - results: 0 reviewed (no organics returned by any query, so triage never ran)
 - drafted: 0 (cap 8, target 6)
 - capability changes: none (all 20 domains already had a row; no probes needed)
-- notes: hard failure at the core sweep, not a real zero-draft day. All 7 batches answered "Google hasn't returned any results for this query" (`organic_results_state: Fully empty`, time_taken 0.1s). The allowed retries on B1 and B7 after a 75-second pause were also empty. Diagnosis: the fault is on SerpAPI's Google path, not the batch assembly. Evidence: a plain Google query with no operators returned 9 organics, while `site:greenhouse.io jobs` (no OR, no negation) returned 0, so any `site:` operator empties the response. The same site-scoped query through `engine=bing` returned 10 organics, so the account and API transport are fine. SerpAPI's status page carries an open incident "All requests returning empty results" (identified 2026-12-08, blamed on Google pagination changes) plus a long-running "Searches with advanced operators time out intermittently" (latest update 2026-12-08) and "[Google APIs] Performance degradation". No rate-limit pressure: Free Plan, 190 searches left, 250/hour. Run stopped before triage per the failed-step rule. Variant tier not spent. Next run resumes from the 2026-12-10 anchor and covers today's gap. If the Google path stays broken, the runbook's engine choice has to be revisited (Bing honored the site: query today).
+- notes: hard failure at the core sweep, not a real zero-draft day. All 7 batches answered "Google hasn't returned any results for this query" (`organic_results_state: Fully empty`, time_taken 0.1s). The allowed retries on B1 and B7 after a 75-second pause were also empty. Diagnosis: the fault is on the search provider's Google path, not the batch assembly. Evidence: a plain Google query with no operators returned 9 organics, while `site:greenhouse.io jobs` (no OR, no negation) returned 0, so any `site:` operator empties the response. The same site-scoped query through `engine=bing` returned 10 organics, so the account and API transport are fine. The search provider's status page carries an open incident "All requests returning empty results" (identified 2026-12-08, blamed on Google pagination changes) plus a long-running "Searches with advanced operators time out intermittently" (latest update 2026-12-08) and "[Google APIs] Performance degradation". No rate-limit pressure: Free Plan, 190 searches left, 250/hour. Run stopped before triage per the failed-step rule. Variant tier not spent. Next run resumes from the 2026-12-10 anchor and covers today's gap. If the Google path stays broken, the runbook's engine choice has to be revisited (Bing honored the site: query today).
 
 ## Manual check — 2026-12-14 02:10
 - url: https://www.deel.com/careers/job/1946e291-2f42-4d70-9306-6582f6506b61/?source=linkedin
@@ -251,7 +251,7 @@ Weekly discovery:
 - new jobs: 1054 new, 1 seen-before (dedupe), 1054 filtered (avoid 0, blocked 0, geography 101, not-eligible 802, no-family 131, stale 19, lead-gate 1)
 - drafted: 0 (cap 8, target 6)
 - state: poll-state updated, lastPoll 2026-12-17
-- notes: First board-first poll, all four boards HTTP 200 at list endpoints with no SerpAPI calls. Fresh counts: PostHog 3 of 10, Uvation 2 of 114, Tether 59 of 193, Stripe 175 of 738. Dedupe hit 1: Uvation Frontend Developer (React Js / Next Js) Singapore (fd3602e12e2f), already in drafts/2026-12/2026-12-03 Uvation - Frontend Developer (React Js Next Js).md. Geography rejects were 101 (Stripe 48 Bengaluru/Bangalore, Tether 22 India locations, Uvation 31 India board). Not-eligible 802: onsite/hybrid city locations (Greenhouse carries no remote field) and country-restricted remote. Only fresh role-family candidates were at Stripe: Frontend Engineer, Payments & Risk (8289422) listed location N/A in the Greenhouse list JSON, so it reached detail check; the live Stripe careers page JSON-LD jobLocation is Toronto CA, New York US, Seattle US and South San Francisco HQ US with US in-office expectations, so it is North America-only and was rejected not-eligible. Software Engineer, Differentiated Onboarding (8419657) is Dublin HQ, rejected not-eligible. Three Staff Software Engineer roles (8417797 Seattle, 8474306 SF/Seattle, 8404115 placeholder location) skipped by staff/lead gate (8404115 reached lead-gate, the other two rejected earlier). Fresh PostHog roles (Talent Partner, SRE US-only, Growth Marketer) and fresh Uvation roles (Technical Project Manager x2) had no role family; fresh Tether 59 had no title in the four families (closest AI Research Engineer Dubai, Senior Devops Engineer Worldwide, P2P Node.js Engineer Holepunch, Bare Developer C/JavaScript, all no-family). Stale 19 included Tether Holepunch Senior Node.js Software Engineer (published 2026-11-16) and AgenticOps Fullstack Engineer (2026-10-15), 7 old Uvation roles and 10 old Stripe full-stack/software roles with placeholder locations. Zero drafts, so no notification per the pipeline rules.
+- notes: First board-first poll, all four boards HTTP 200 at list endpoints with no search API calls. Fresh counts: PostHog 3 of 10, Uvation 2 of 114, Tether 59 of 193, Stripe 175 of 738. Dedupe hit 1: Uvation Frontend Developer (React Js / Next Js) Singapore (fd3602e12e2f), already in drafts/2026-12/2026-12-03 Uvation - Frontend Developer (React Js Next Js).md. Geography rejects were 101 (Stripe 48 Bengaluru/Bangalore, Tether 22 India locations, Uvation 31 India board). Not-eligible 802: onsite/hybrid city locations (Greenhouse carries no remote field) and country-restricted remote. Only fresh role-family candidates were at Stripe: Frontend Engineer, Payments & Risk (8289422) listed location N/A in the Greenhouse list JSON, so it reached detail check; the live Stripe careers page JSON-LD jobLocation is Toronto CA, New York US, Seattle US and South San Francisco HQ US with US in-office expectations, so it is North America-only and was rejected not-eligible. Software Engineer, Differentiated Onboarding (8419657) is Dublin HQ, rejected not-eligible. Three Staff Software Engineer roles (8417797 Seattle, 8474306 SF/Seattle, 8404115 placeholder location) skipped by staff/lead gate (8404115 reached lead-gate, the other two rejected earlier). Fresh PostHog roles (Talent Partner, SRE US-only, Growth Marketer) and fresh Uvation roles (Technical Project Manager x2) had no role family; fresh Tether 59 had no title in the four families (closest AI Research Engineer Dubai, Senior Devops Engineer Worldwide, P2P Node.js Engineer Holepunch, Bare Developer C/JavaScript, all no-family). Stale 19 included Tether Holepunch Senior Node.js Software Engineer (published 2026-11-16) and AgenticOps Fullstack Engineer (2026-10-15), 7 old Uvation roles and 10 old Stripe full-stack/software roles with placeholder locations. Zero drafts, so no notification per the pipeline rules.
 
 ## Poll 013 — 2026-12-18 22:00 (kind: poll)
 - status: success
@@ -260,7 +260,7 @@ Weekly discovery:
 - new jobs: 6 new, 1054 seen-before, 6 filtered (avoid 0, blocked 0, geography 0, not-eligible 0, no-family 6, stale 0, lead-gate 0)
 - drafted: 0 (cap 8, target 6)
 - state: poll-state updated, lastPoll 2026-12-18
-- notes: All four public board list endpoints returned HTTP 200; zero SerpAPI credits used. Only new postings were six Tether listings of Developer Relations Manager - WDK (2880163, 2880161, 2880160, 2880155, 2880152, 2868509), cross-listed in Lisbon, Budapest, Bucharest, Rome, Madrid and London, all published 2026-12-18; none matched the four role families, so all six logged no-family and skipped before detail fetch or drafting. PostHog shrank from 10 to 6 listings; Stripe grew from 738 to 741, with six listings first_published on 2026-12-17 after the previous run timestamp but dated equal to lastPolled, so under the posted-date rule they count as seen-before (all non-family). Zero drafts, so no notification per the pipeline rules.
+- notes: All four public board list endpoints returned HTTP 200; zero search credits used. Only new postings were six Tether listings of Developer Relations Manager - WDK (2880163, 2880161, 2880160, 2880155, 2880152, 2868509), cross-listed in Lisbon, Budapest, Bucharest, Rome, Madrid and London, all published 2026-12-18; none matched the four role families, so all six logged no-family and skipped before detail fetch or drafting. PostHog shrank from 10 to 6 listings; Stripe grew from 738 to 741, with six listings first_published on 2026-12-17 after the previous run timestamp but dated equal to lastPolled, so under the posted-date rule they count as seen-before (all non-family). Zero drafts, so no notification per the pipeline rules.
 
 ## Discovery 001 — 2026-12-20 22:00 (kind: discovery)
 - status: success
@@ -272,8 +272,19 @@ Weekly discovery:
 - added: 40 boards (greenhouse 11, breezy 9, smartrecruiters 7, lever 4, workable 4, recruitee 3, ashby 2)
 - notes: First discovery entry under v2; no prior kind=discovery anchor, so the window is first discovery (v1 sweeps ended at run 011 on 2026-12-16; credit month estimate continues from 96/250). All 7 core batches returned 10 organic results on the first attempt, no zero-result retries. Depth tier qualified: page 2 of B1 and B4 bought 20 rows and 15 new boards; the other 5 depth rows were repeats (Affirm 2, Vetsez 3). All 40 new candidates validated HTTP 200 with the expected list shape, zero 404s or bad payloads. Non-JSON board hits skipped: Workday 10, Zoho 7, teamtailor 7, freshteam 6, join 1, notion.site 1, eternaindonesia 1; 6 aggregator/off-domain. Capability rows unchanged (all 20 domains already had one; no probes needed). Only brain/companies.md and lastDiscovery changed; lastPolled untouched. New boards notification sent.
 
+## Discovery (free browser) — 2026-12-21 22:15 WIB
+
+- status: success
+- source: /jdg
+- queries: 6 short role-first Google searches through the OpenBot browser panel
+- candidates: 17 new JSON board domains found, all 17 validated with a live list endpoint
+- added: 17 boards (ashby 13, lever 4)
+- drafted: 7 (all BJAK, source disc:ashby), cap 8, target 6
+- credits: 0 search credits spent
+- notes: Browser Google returned relevant frontend and full-stack boards. Three queries (greenhouse, workable, recruitee) returned no usable results. Google result links are stale in at least one case (an APAC result led to `?error=true`), so every job came from live board JSON, never from a result link. Ashby requires a browser-like User-Agent from this machine. Skipped: staff and principal titles, onsite and hybrid roles, LATAM and Europe-only scopes, and the India locations under excluded geographies. Apply forms were not enumerated from a live snapshot; each draft says so and keeps TODO(you) for unknown values. Poll anchors untouched.
+
 ## Manual ledger — 2026-12-21 (OpenBot port verification)
-- 2 credits spent on two SerpAPI single-query checks, both HTTP 200 with 10 organics each.
+- 2 credits spent on two search single-query checks, both HTTP 200 with 10 organics each.
 - Month estimate: 107/250 used.
 - Board endpoint check: PostHog Ashby HTTP 200, 6 jobs. No drafts written and no run anchors touched.
 
@@ -284,4 +295,68 @@ Weekly discovery:
 - new jobs: 1649 new, 1049 seen-before, 1649 filtered (avoid 0, blocked 0, geography 92, not-eligible 836, no-family 654, stale 64, lead-gate 3, dedupe 0)
 - drafted: 0 (cap 8, target 6)
 - state: poll-state updated, lastPoll 2026-12-21
-- notes: All 44 public board list endpoints returned HTTP 200, zero SerpAPI credits, no browser and no forms. The 40 boards added by Discovery 001 had no poll state, so all their current jobs counted as new; the four seed boards anchored to 2026-12-18. Twenty postings survived the script gates and all twenty failed the JD-based geography or remote-scope checks: six Affirm roles are Remote US ("most roles can be done from almost anywhere within the country of employment"), Gauntlet lists US cities plus Remote and is early-career with a backend/data stack, Konecranes is hybrid Doncaster UK, ten Mirantis roles are EU/US city-scoped Go/Kubernetes/Rust platform work, and Sutherland is fully remote in the US. Near miss: Mirantis Senior Software Engineer (smartrecruiters 744000165340809) is an exact React, TypeScript, Next.js, Tailwind and design-system match but is listed "Remote, in" (India), a hard skip under excluded geographies. Two Supermove remote roles were created in 2021 and were caught as stale after fixing Lever's epoch-millisecond createdAt. Family matching was corrected so the short alias "sde" no longer false-hits titles like "Business Development"; country-only limits stated in titles (Scalepex "ONLY MEXICO") now feed the remote gate. Zero drafts, so no notification per the pipeline rules.
+- notes: All 44 public board list endpoints returned HTTP 200, zero search credits, no browser and no forms. The 40 boards added by Discovery 001 had no poll state, so all their current jobs counted as new; the four seed boards anchored to 2026-12-18. Twenty postings survived the script gates and all twenty failed the JD-based geography or remote-scope checks: six Affirm roles are Remote US ("most roles can be done from almost anywhere within the country of employment"), Gauntlet lists US cities plus Remote and is early-career with a backend/data stack, Konecranes is hybrid Doncaster UK, ten Mirantis roles are EU/US city-scoped Go/Kubernetes/Rust platform work, and Sutherland is fully remote in the US. Near miss: Mirantis Senior Software Engineer (smartrecruiters 744000165340809) is an exact React, TypeScript, Next.js, Tailwind and design-system match but is listed "Remote, in" (India), a hard skip under excluded geographies. Two Supermove remote roles were created in 2021 and were caught as stale after fixing Lever's epoch-millisecond createdAt. Family matching was corrected so the short alias "sde" no longer false-hits titles like "Business Development"; country-only limits stated in titles (Scalepex "ONLY MEXICO") now feed the remote gate. Zero drafts, so no notification per the pipeline rules.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/e6cfc400-96d7-4442-8950-a77833ed4bcb
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Hong Kong (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/5303c74c-4c01-4e32-ba45-043bb0509aa6
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Indonesia (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/ac84b25d-a649-4721-9dae-5d2b30e87f0b
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Philippines (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/e2e8b8c8-479c-4163-bb07-0674a234aff6
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Singapore (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/33df8f34-bcea-4df7-8e34-2c5c1174933b
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Thailand (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/3fb02fa6-f7ec-46e0-bb77-8113a19c9474
+- outcome: drafted
+- score: 7 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Engineer, Vietnam (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
+## Manual check — 2026-12-21 (via /jdg)
+- url: Google discovery result
+- resolved: https://jobs.ashbyhq.com/bjakcareer/e0d83246-3866-45ac-9bf7-a0b58ac2cafb
+- outcome: drafted
+- score: 6 (role_family: fullstack-developer)
+- avoided-field match: none
+- source: /jdg
+- notes: Full Stack Software Engineer - AI Finance Agent, Singapore (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
+
