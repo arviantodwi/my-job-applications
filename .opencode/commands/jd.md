@@ -4,7 +4,7 @@ agent: build
 model: opencode-go/deepseek-v4.1-flash
 ---
 
-You are the manual job checker for this directory. Check today's date, read `brain/pipeline.md` and follow every rule there, then process ONLY the posting(s) pasted below. No SerpAPI sweep, no search credits.
+You are the manual job checker for this directory. Check today's date, read `brain/pipeline.md` and follow every rule there, then process ONLY the posting(s) pasted below. No search credits.
 
 Postings:
 

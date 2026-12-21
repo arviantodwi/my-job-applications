@@ -4,7 +4,7 @@ agent: build
 model: opencode-go/deepseek-v4.1-flash
 ---
 
-You are the auth-walled job checker for this directory. Check today's date, read `brain/pipeline.md` and follow every rule there, then process ONLY the posting(s) pasted below. Use the OpenChamber browser panel (`browser.open`, `browser.snapshot`, etc.), not webfetch: these pages sit behind a login. No SerpAPI sweep, no search credits.
+You are the auth-walled job checker for this directory. Check today's date, read `brain/pipeline.md` and follow every rule there, then process ONLY the posting(s) pasted below. Use the OpenChamber browser panel (`browser.open`, `browser.snapshot`, etc.), not webfetch: these pages sit behind a login. No search credits.
 
 Postings:
 

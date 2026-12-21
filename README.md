@@ -1,6 +1,6 @@
 # Job Applications
 
-An OpenCode-operated job hunt pipeline for one person. A scheduled agent finds company boards through free browser Google search, reads their public JSON APIs, and scores postings against a personal profile, and writes draft application notes. Every application is reviewed and submitted manually. There is no code to build: the pipeline is Markdown the agent executes.
+An OpenBot-operated job hunt pipeline for one person. A scheduled agent finds company boards through free browser Google search, reads their public JSON APIs, and scores postings against a personal profile, and writes draft application notes. Every application is reviewed and submitted manually. There is no code to build: the pipeline is Markdown the agent executes.
 
 ## How it works
 
