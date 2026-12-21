@@ -4,8 +4,10 @@ role: Technical Support Engineer
 role_family: # none of the four families matched: in a real run this stays empty and the posting is skipped
 url: https://jobs.ashbyhq.com/PostHog/db808740-242e-4a40-ad43-d41f26c049d7
 ats: ashby
+location: Remote
+company_hq:
 apply_url: https://jobs.ashbyhq.com/PostHog/db808740-242e-4a40-ad43-d41f26c049d7/application
-source: B1
+source: disc:B1
 found: 2026-12-02
 score: 4
 status: draft
@@ -33,7 +35,7 @@ Manifest below is patterned after a standard Ashby application form. In a real r
 2. Last name — text, required — "Dwi Wicaksono" (profile)
 3. Email — text, required — "dev@arvian.to" (profile)
 4. Phone — text, optional — "+62 811 2343 432" (profile)
-5. Resume/CV — file upload, required — `brain/arvianto-wicaksono-cv.pdf` (profile, uploaded at apply time)
+5. Resume/CV — file upload, required — iCloud CV path in `brain/profile.md` `## Resume` (profile, uploaded at apply time)
 6. Why PostHog? — textarea, required — see `## Cover letter`
 7. Are you legally authorized to work in your country of residence? — radio, required — TODO(you)
 8. LinkedIn profile — url, optional — "https://www.linkedin.com/in/arviantodwi" (profile)

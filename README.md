@@ -18,7 +18,6 @@ An OpenCode-operated job hunt pipeline for one person. A scheduled agent sweeps 
 |---|---|
 | `/jd <url(s)>` | Check public postings manually through the same gates, score and draft contract. No search credits. |
 | `/jdp <url(s)>` | Check login-walled postings through the OpenChamber browser panel. Opens the tab, asks you to sign in there, then drafts. Manual only. |
-| `/profile` | Sync CV-derived sections of `brain/profile.md` from a new CV attachment or the resume PDF. User-owned sections are preserved. |
 
 ## Repository layout
 
@@ -30,10 +29,10 @@ An OpenCode-operated job hunt pipeline for one person. A scheduled agent sweeps 
 | `brain/batches.md` | Generated batch and capability cache. Never edit by hand. |
 | `brain/run-log.md` | Append-only run and manual-check history. Also holds the dedupe seen-list. |
 | `brain/examples/draft-example.md` | Canonical example of a draft note. |
-| `brain/cv-state.md` | Last CV hash and sync date for `/profile`. |
+| `brain/cv-state.md` | Last CV and cert hashes and sync date from the CV watch routine. |
 | `drafts/YYYY-MM/` | Draft application notes, one per posting. |
 | `index.base` | Obsidian Base over `drafts/` with Active, All and Pipeline kanban views. |
-| `.opencode/commands/` | Definitions for `/jd`, `/jdp` and `/profile`. |
+| `.opencode/commands/` | Definitions for `/jd` and `/jdp`. |
 
 ## Reviewing drafts
 
@@ -41,7 +40,7 @@ Open `index.base` in Obsidian: **Active** lists drafts not yet closed out, **All
 
 ## Privacy and safety
 
-- The SerpAPI key lives at `~/.config/job-hunt/serpapi.key` (mode 600) and is never printed, copied into notes or committed.
+- The SerpAPI key lives in the OpenBot Vault under `SERPAPI_KEY`. Get its file path from `openbot.list_api_keys`; never print the value, copy it into notes or commit it.
 - Resume and certification PDFs and `.obsidian/` are git-ignored. Profile paths point at the local PDFs.
 - The browser profile is reserved for manual `/jdp` logins; credentials are never requested, stored or sent through chat.
 - The agent never fills or submits application forms. Discovery, scoring and drafting are automated; applying is always yours.
@@ -49,4 +48,4 @@ Open `index.base` in Obsidian: **Active** lists drafts not yet closed out, **All
 
 ## Setup
 
-Prerequisites: OpenCode with the scheduler, OpenChamber for the browser panel, and a SerpAPI key saved to `~/.config/job-hunt/serpapi.key`. Schedule a weekday 22:00 prompt in this directory telling the agent to read `brain/pipeline.md` and execute one run. Full rules, form-interaction law and troubleshooting notes live in `brain/pipeline.md`.
+Prerequisites: OpenBot with routines, the OpenBot browser for login-walled manual checks, and a SerpAPI key saved in the Vault as `SERPAPI_KEY`. Two routines run a weekday poll and a Sunday discovery in this directory; each reads `brain/pipeline.md` and executes one run. Full rules, form-interaction law and troubleshooting notes live in `brain/pipeline.md`.

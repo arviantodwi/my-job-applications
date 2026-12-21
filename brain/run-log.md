@@ -1,19 +1,33 @@
 # Run log
 
-Append-only. One entry per run, newest LAST. The next run's dedupe window anchors on the date of the last entry whose status is `success` or `partial`. A failed run leaves the anchor untouched, so the next run covers the gap.
+Append-only. One entry per run, newest LAST. Two entry kinds: `poll` anchors the daily poll window, `discovery` anchors the weekly discovery window. The next run of a kind anchors on the last entry of that kind whose status is `success` or `partial`. A failed run leaves its anchor untouched, so the next run covers the gap. Manual checks never change either anchor.
 
-## Entry template (copy, fill, append)
+## Entry templates (copy, fill, append)
+
+Daily poll:
 
 ```
-## Run NNN — YYYY-MM-DD HH:mm
+## Poll NNN — YYYY-MM-DD HH:mm (kind: poll)
 - status: success | partial | failed
-- window: since YYYY-MM-DD (anchor from previous entry; "all time" on the first run)
-- credits: core X, depth X, variant X, total X — month estimate X/250
+- window: since YYYY-MM-DD (last successful poll) | first poll
+- boards: N polled, N ok, N failed, N retired
+- new jobs: N new, N seen-before, N filtered (avoid N, blocked N, geography N, not-eligible N, no-family N, stale N, lead-gate N)
+- drafted: N (cap 8, target 6)
+- state: poll-state updated, lastPoll YYYY-MM-DD
+- notes: anything odd worth remembering
+```
+
+Weekly discovery:
+
+```
+## Discovery NNN — YYYY-MM-DD HH:mm (kind: discovery)
+- status: success | partial | failed
+- window: since YYYY-MM-DD (last successful discovery) | first discovery
+- credits: core X, retries X, depth X, total X — month estimate X/250
 - batches: B1 ok/failed ... B7 ok/failed
 - cache: unchanged | rebuilt (reason)
-- results: N new, N seen-before, N avoided-field, N rejected (stale N, spam N, non-remote N)
-- drafted: N (cap 8, target 6)
-- capability changes: domain -> mode (reason), or none
+- candidates: N board URLs found, N new, N duplicates, N invalid (404/bad payload)
+- added: N boards (vendor breakdown)
 - notes: anything odd worth remembering
 ```
 
@@ -207,3 +221,67 @@ Append-only. One entry per run, newest LAST. The next run's dedupe window anchor
 - score: 6 (role_family: software-developer)
 - avoided-field match: none
 - notes: Software Developer at SWARA. Given URL redirected to the logged-out Wellfound home page; direct /jobs/5243802-software-developer-clone rendered publicly and the guest Quick Apply modal opened without login. JSON-LD datePosted 2026-12-08, about 7 days old. Remote only, everywhere, $80k to $90k USD plus 5% to 10% equity, visa sponsorship available, preferred timezones exclude UTC+7. Form asks US work authorization and H-1B sponsorship (profile answers No and Yes), desired salary and years of experience left TODO(you), and one textarea question covered by the drafted cover letter. No honeypot or trap fields; hidden file input is the normal resume control.
+
+## Run 010 — 2026-12-15 22:00
+- status: success
+- window: since 2026-12-14 (anchor from run 009, success)
+- credits: core 7, depth 0, variant 1, total 8 — month estimate 88/250
+- batches: B1 ok, B2 ok, B3 ok, B4 ok, B5 ok, B6 ok, B7 ok; variant (a) B4 ok
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- results: 79 reviewed = 0 drafted, 24 seen-before, 9 stale, 26 non-remote, 18 below bar / no family, 1 aggregator-only, 1 duplicate/spam, 0 avoided-field
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 20 domains already had a row; no probes needed)
+- notes: Fourth zero-draft sweep overall and second in a row. Variant mode (a), B4 + tbs=qdr:w, returned 10 fresh hits, all seen (ELITEBRAIN), no-family (Mirantis Senior Backend, Mirantis Talent Acquisition), or non-remote (Dyrt US, Mirantis EU, Pyrotek US territory, Canva ANZ, Sutherland US/CAN, Streem Germany, Oteemo US GovCloud). Mode (c) worldwide trial from 2026-12-08 had one run (run 006, zero results) and did not raise the drafted count over the week, so it was not kept; the a/b alternation continued on B4. Depth tier skipped: the 2-page weekly cap was already spent by run 009 on 2026-12-14. All 7 core batches answered 9-10 organics with next-page available; no zero-result retries used. Closest misses: Carrot Fertility Software Engineer (Remote) is live and React/TypeScript/AI-heavy but requires US work authorization (non-remote); 8th Light Lead Software Engineer is US-only and asks 7+ years consulting; Empower Software Engineer III is C#/ASP.NET/Vue and JSON-LD datePosted 2026-08-19 (118 days, stale); Coaldev Associate Software Engineer and blended.io Full-Stack Engineer are freshteam datePosted 2026-03-06/07 (about 9 months, stale); Tether Developer Productivity and AgenticOps are both published 2026-10-15 (61 days, stale, confirmed via Recruitee API). Workday B6 returned 9 US-remote or federal-clearance roles (CrowdStrike Cloud confirmed USA - Remote, posted 12 days ago) plus one duplicate Leidos URL inside the batch. No avoided-field or blocked-company hits; Zenlaw appeared again and was deduped as seen-before.
+
+## Run 011 — 2026-12-16 22:00
+- status: success
+- window: since 2026-12-15 (anchor from run 010, success)
+- credits: core 7, depth 0, variant 1, total 8 — month estimate 96/250
+- batches: B1 ok, B2 ok, B3 ok, B4 ok, B5 ok, B6 ok, B7 ok; variant (b) B5 ok
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- results: 80 reviewed = 0 drafted, 25 seen-before, 4 stale, 10 non-remote, 25 below bar / no family, 11 aggregator-only, 3 closed, 2 duplicate/spam, 0 avoided-field
+- drafted: 0 (cap 8, target 6)
+- capability changes: none (all 20 domains already had a row; no probes needed)
+- notes: Fifth zero-draft sweep overall and third in a row. Variant mode (b), B5 + ui-engineer, returned 10 organic results: 7 off-domain aggregator/junk (ZipRecruiter, LinkedIn Crossing Hurdles x4, yoailabs x2), 2 stale zoho postings (CTI Consulting Sep 23, remoteoffice Aug 25), and apricot Mobile UI/UX Designer (no role family). Depth tier skipped: the 2-page weekly cap was already spent by run 009 on 2026-12-14. All 7 core batches returned 10 organics with next page available; no zero-result retries used. Closest misses: SmartSuite Senior Software Engineer (Remote) is live, TypeScript/Go on AWS, AI coding tools daily, $140k to $150k, fully remote, but Remote (United States) and requires US work authorization without sponsorship; iHeartJane Senior Software Engineer, Ads (Remote) is live and senior but remote-friendly only in the US and Canada with E-Verify (and backend Go/Java-focused); Higharc Software Engineer Tech Lead, Structural is fresh (published 2026-12-01) but Remote US only and structural engineering focused; Field Materials Senior Software Engineer (Backend) is Romania (Cluj-Napoca/Bucharest) with a Go/Java/Scala/C++ backend stack; CrowdStrike Software Engineer III - AI SDLC and Sr. Software Engineer - Sensor, macOS are fresh (posted 2026-12-03) but USA remote; Rollout Systems Software Developer page says the position is no longer active; EnergyHub 8877373002 is gone from the board (remaining roles are US remote or Brooklyn); Leidos R-00197025 and Dick's Sporting Goods 202642538 were not in their Workday search indexes (Leidos cxs job path 404, Dick's search exact id 0, page security-checked). No avoided-field or blocked-company hits; Zenlaw appeared again and was deduped as seen-before.
+
+## Poll 012 — 2026-12-17 22:00 (kind: poll)
+- status: success
+- window: first poll (board-first poll-state seeded 2026-12-17, no prior anchors)
+- boards: 4 polled, 4 ok (PostHog 10, Stripe 738, Tether 193, Uvation 114), 0 failed, 0 retired
+- new jobs: 1054 new, 1 seen-before (dedupe), 1054 filtered (avoid 0, blocked 0, geography 101, not-eligible 802, no-family 131, stale 19, lead-gate 1)
+- drafted: 0 (cap 8, target 6)
+- state: poll-state updated, lastPoll 2026-12-17
+- notes: First board-first poll, all four boards HTTP 200 at list endpoints with no SerpAPI calls. Fresh counts: PostHog 3 of 10, Uvation 2 of 114, Tether 59 of 193, Stripe 175 of 738. Dedupe hit 1: Uvation Frontend Developer (React Js / Next Js) Singapore (fd3602e12e2f), already in drafts/2026-12/2026-12-03 Uvation - Frontend Developer (React Js Next Js).md. Geography rejects were 101 (Stripe 48 Bengaluru/Bangalore, Tether 22 India locations, Uvation 31 India board). Not-eligible 802: onsite/hybrid city locations (Greenhouse carries no remote field) and country-restricted remote. Only fresh role-family candidates were at Stripe: Frontend Engineer, Payments & Risk (8289422) listed location N/A in the Greenhouse list JSON, so it reached detail check; the live Stripe careers page JSON-LD jobLocation is Toronto CA, New York US, Seattle US and South San Francisco HQ US with US in-office expectations, so it is North America-only and was rejected not-eligible. Software Engineer, Differentiated Onboarding (8419657) is Dublin HQ, rejected not-eligible. Three Staff Software Engineer roles (8417797 Seattle, 8474306 SF/Seattle, 8404115 placeholder location) skipped by staff/lead gate (8404115 reached lead-gate, the other two rejected earlier). Fresh PostHog roles (Talent Partner, SRE US-only, Growth Marketer) and fresh Uvation roles (Technical Project Manager x2) had no role family; fresh Tether 59 had no title in the four families (closest AI Research Engineer Dubai, Senior Devops Engineer Worldwide, P2P Node.js Engineer Holepunch, Bare Developer C/JavaScript, all no-family). Stale 19 included Tether Holepunch Senior Node.js Software Engineer (published 2026-11-16) and AgenticOps Fullstack Engineer (2026-10-15), 7 old Uvation roles and 10 old Stripe full-stack/software roles with placeholder locations. Zero drafts, so no notification per the pipeline rules.
+
+## Poll 013 — 2026-12-18 22:00 (kind: poll)
+- status: success
+- window: since 2026-12-17 (anchor from Poll 012, success)
+- boards: 4 polled, 4 ok (PostHog 6, Stripe 741, Tether 199, Uvation 114), 0 failed, 0 retired
+- new jobs: 6 new, 1054 seen-before, 6 filtered (avoid 0, blocked 0, geography 0, not-eligible 0, no-family 6, stale 0, lead-gate 0)
+- drafted: 0 (cap 8, target 6)
+- state: poll-state updated, lastPoll 2026-12-18
+- notes: All four public board list endpoints returned HTTP 200; zero SerpAPI credits used. Only new postings were six Tether listings of Developer Relations Manager - WDK (2880163, 2880161, 2880160, 2880155, 2880152, 2868509), cross-listed in Lisbon, Budapest, Bucharest, Rome, Madrid and London, all published 2026-12-18; none matched the four role families, so all six logged no-family and skipped before detail fetch or drafting. PostHog shrank from 10 to 6 listings; Stripe grew from 738 to 741, with six listings first_published on 2026-12-17 after the previous run timestamp but dated equal to lastPolled, so under the posted-date rule they count as seen-before (all non-family). Zero drafts, so no notification per the pipeline rules.
+
+## Discovery 001 — 2026-12-20 22:00 (kind: discovery)
+- status: success
+- window: first discovery
+- credits: core 7, retries 0, depth 2, total 9 — month estimate 105/250
+- batches: B1 ok, B2 ok, B3 ok, B4 ok, B5 ok, B6 ok, B7 ok; depth B1 p2 ok, B4 p2 ok
+- cache: unchanged (sites.md md5 448ea5a566ab05f4393b94425b20fe47 matches header; 20 domains, 7 batches, batch size 3)
+- candidates: 51 board URLs found, 40 new, 11 duplicates, 0 invalid (404/bad payload)
+- added: 40 boards (greenhouse 11, breezy 9, smartrecruiters 7, lever 4, workable 4, recruitee 3, ashby 2)
+- notes: First discovery entry under v2; no prior kind=discovery anchor, so the window is first discovery (v1 sweeps ended at run 011 on 2026-12-16; credit month estimate continues from 96/250). All 7 core batches returned 10 organic results on the first attempt, no zero-result retries. Depth tier qualified: page 2 of B1 and B4 bought 20 rows and 15 new boards; the other 5 depth rows were repeats (Affirm 2, Vetsez 3). All 40 new candidates validated HTTP 200 with the expected list shape, zero 404s or bad payloads. Non-JSON board hits skipped: Workday 10, Zoho 7, teamtailor 7, freshteam 6, join 1, notion.site 1, eternaindonesia 1; 6 aggregator/off-domain. Capability rows unchanged (all 20 domains already had one; no probes needed). Only brain/companies.md and lastDiscovery changed; lastPolled untouched. New boards notification sent.
+
+## Manual ledger — 2026-12-21 (OpenBot port verification)
+- 2 credits spent on two SerpAPI single-query checks, both HTTP 200 with 10 organics each.
+- Month estimate: 107/250 used.
+- Board endpoint check: PostHog Ashby HTTP 200, 6 jobs. No drafts written and no run anchors touched.
+
+## Poll 014 — 2026-12-21 22:00 (kind: poll)
+- status: success
+- window: since 2026-12-18 (anchor from Poll 013, success)
+- boards: 44 polled, 44 ok, 0 failed, 0 retired
+- new jobs: 1649 new, 1049 seen-before, 1649 filtered (avoid 0, blocked 0, geography 92, not-eligible 836, no-family 654, stale 64, lead-gate 3, dedupe 0)
+- drafted: 0 (cap 8, target 6)
+- state: poll-state updated, lastPoll 2026-12-21
+- notes: All 44 public board list endpoints returned HTTP 200, zero SerpAPI credits, no browser and no forms. The 40 boards added by Discovery 001 had no poll state, so all their current jobs counted as new; the four seed boards anchored to 2026-12-18. Twenty postings survived the script gates and all twenty failed the JD-based geography or remote-scope checks: six Affirm roles are Remote US ("most roles can be done from almost anywhere within the country of employment"), Gauntlet lists US cities plus Remote and is early-career with a backend/data stack, Konecranes is hybrid Doncaster UK, ten Mirantis roles are EU/US city-scoped Go/Kubernetes/Rust platform work, and Sutherland is fully remote in the US. Near miss: Mirantis Senior Software Engineer (smartrecruiters 744000165340809) is an exact React, TypeScript, Next.js, Tailwind and design-system match but is listed "Remote, in" (India), a hard skip under excluded geographies. Two Supermove remote roles were created in 2021 and were caught as stale after fixing Lever's epoch-millisecond createdAt. Family matching was corrected so the short alias "sde" no longer false-hits titles like "Business Development"; country-only limits stated in titles (Scalepex "ONLY MEXICO") now feed the remote gate. Zero drafts, so no notification per the pipeline rules.

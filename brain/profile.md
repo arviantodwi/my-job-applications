@@ -1,6 +1,6 @@
 # Profile
 
-Application data for fit scoring and drafting. Facts below come from the CV attached in chat on 2026-12-04 (`Arvianto Dwi Wicaksono - Frontend Developer.pdf`), copied to `brain/arvianto-wicaksono-cv.pdf`; the certificates are at `brain/arvianto-wicaksono-certs.pdf`. Keep unknown values as `TODO(you)`; never infer or invent them.
+Application data for fit scoring and drafting. Facts below come from the iCloud CV synced on this Mac at `~/Library/Mobile Documents/com~apple~CloudDocs/Documents/Berkas-berkas/Arvianto Dwi Wicaksono/CV Resume/2026/Arvianto Dwi Wicaksono - Frontend Developer.pdf`; the certificates are in the same `CV Resume` folder. Keep unknown values as `TODO(you)`; never infer or invent them.
 
 ## Identity
 
@@ -157,9 +157,9 @@ User-owned. `/profile` never edits this section. It is read after CV extraction 
 
 ## Resume
 
-- resume file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-cv.pdf` (drop the PDF here; kept out of git via `.git/info/exclude`; plain descriptive filename so it looks right as an attachment)
+- resume file: `/Users/arvi/Library/Mobile Documents/com~apple~CloudDocs/Documents/Berkas-berkas/Arvianto Dwi Wicaksono/CV Resume/2026/Arvianto Dwi Wicaksono - Frontend Developer.pdf` (iCloud copy synced on this Mac; single source of truth; confirm it is downloaded before attaching)
 - resume public link: https://drive.google.com/file/d/1_RtqyDn0MbZurlo5uGD2i3mo7lt3U6lt/view?usp=sharing (public Google Drive copy; use when an application asks for a CV link instead of a file attachment)
-- certifications file: `/home/arvi/Job Applications/brain/arvianto-wicaksono-certs.pdf` (single PDF with digital copies of certificates; used when a form asks for certifications; kept out of git)
+- certifications file: `/Users/arvi/Library/Mobile Documents/com~apple~CloudDocs/Documents/Berkas-berkas/Arvianto Dwi Wicaksono/CV Resume/Certifications.pdf` (scanned PDF with digital copies of certificates; used when a form asks for certifications; iCloud copy synced on this Mac)
 - variants: frontend-focused; this CV also includes full-stack experience
 
 ## Role keywords
@@ -215,3 +215,22 @@ Derived from how the first applications were actually sent (2026-12-03 to 2026-1
 Company-level skip list, checked at the pre-fetch gate in triage. Matching: normalized company name.
 
 - Zenlaw (scam, marked by the user on 2026-12-08): do not apply, do not draft.
+
+## Excluded geographies
+
+Two separate checks, both hard skips at triage. Matching is whole-token, so "India" does not hit "Indiana" or "Indianapolis". The same list serves both checks.
+
+1. the job's location or remote eligibility ("must reside in India", "hires remotely from: India")
+2. the company's headquarters, even when the role is remote worldwide. Unknown HQ is kept and flagged, not dropped.
+
+- India, Bengaluru, Bangalore, Hyderabad, Pune, Chennai, Mumbai, New Delhi, Delhi, Noida, Gurgaon, Gurugram, Ahmedabad, Kolkata, Jaipur, Indore, Kochi, Coimbatore, Chandigarh, Lucknow
+
+## Remote eligibility
+
+The user is based in Indonesia (UTC+7), no work visa elsewhere. Filters for the job's remote scope:
+
+- Accepted scopes: worldwide, anywhere, global, work from anywhere, APAC, Asia, Asia-Pacific, APJ, or plain "Remote" with no country restriction.
+- Rejected scopes: US-only, USA, United States, Canada-only, EU, Europe, EMEA, UK, United Kingdom, LATAM, Latin America, North America, or onsite/hybrid-only roles.
+- Unknown scope: keep the posting and flag `remote_scope: unknown` in the note and the run log.
+
+User is comfortable working across any timezone, so timezone is not a rejection reason.
