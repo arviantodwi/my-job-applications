@@ -17,7 +17,9 @@ An OpenBot-operated job hunt pipeline for one person. A scheduled agent finds co
 | Command | Purpose |
 |---|---|
 | `/jd <url(s)>` | Check public postings manually through the same gates, score and draft contract. No search credits. |
-| `/jdp <url(s)>` | Check login-walled postings through the OpenChamber browser panel. Opens the tab, asks you to sign in there, then drafts. Manual only. |
+| `/jdp <url(s)>` | Check login-walled postings through Carry's browser. Opens the tab, asks you to sign in there, then drafts. Manual only. |
+
+Manual checks are moving to chat. Paste one or more URLs and Carry follows `brain/manual-check.md` with the site lookup in `brain/access-modes.md`. The two slash commands stay until one chat-based check is verified.
 
 Discovery has no slash command. Ask Carry in chat for an ad-hoc run; the six queries live in `brain/companies/discovery.md`.
 
@@ -33,6 +35,8 @@ Discovery has no slash command. Ask Carry in chat for an ad-hoc run; the six que
 | `brain/companies/batches.md` | Generated batch and capability cache. Never edit by hand. |
 | `brain/run-log.md` | Append-only run and manual-check history. Also holds the dedupe seen-list. |
 | `brain/draft-example.md` | Canonical example of a draft note. |
+| `brain/manual-check.md` | Single manual posting check for chat requests, including multiple URLs and login handoff. |
+| `brain/access-modes.md` | Small site lookup for the manual check. Add a row to cover a new site. |
 | `brain/profile/cv-state.md` | Last CV and cert hashes and sync date from the CV watch routine. |
 | `drafts/YYYY-MM/` | Draft application notes, one per posting. |
 | `index.base` | Obsidian Base over `drafts/` with Active, All and Pipeline kanban views. |
@@ -45,7 +49,7 @@ Open `index.base` in Obsidian: **Active** lists drafts not yet closed out, **All
 ## Privacy and safety
 
 - Resume and certification PDFs and `.obsidian/` are git-ignored. Profile paths point at the local PDFs.
-- The browser profile is reserved for manual `/jdp` logins; credentials are never requested, stored or sent through chat.
+- The OpenBot browser profile is reserved for manual check logins; credentials are never requested, stored or sent through chat.
 - The agent never fills or submits application forms. Discovery, scoring and drafting are automated; applying is always yours.
 - The pipeline never reads or writes any external knowledge base.
 

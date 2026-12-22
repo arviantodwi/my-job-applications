@@ -42,7 +42,7 @@ Weekly discovery:
 - outcome: drafted | skipped (reason) | failed (reason)
 - score: N (role_family: <family or none>)
 - avoided-field match: none | <family + matched keyword>
-- source: /jd | /jdp (panel)
+- source: /jd | /jdp | manual (chat)
 - notes: anything odd (login-walled, paywalled, age, multi-step form)
 ```
 

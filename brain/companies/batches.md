@@ -17,7 +17,7 @@ Query assembly (verified 2026-12-02): the batch's `site:` operators OR-joined, t
 
 ## Capabilities
 
-Mode `json` means a public structured board API exists and the harvest layer uses it. Mode `browser` means no known structured API: postings are read via webfetch when server-rendered, browser panel when JS-heavy. Confidence `verified` means the endpoint was probed live on the checked date; `seeded` means vendor knowledge, verified at first real use, with a failed `json` parse flipping the row to `browser` and logging the flip.
+Mode `json` means a public structured board API exists and the harvest layer uses it. Mode `browser` means no known structured API: postings are read via webfetch when server-rendered, Carry's browser when JS-heavy. Confidence `verified` means the endpoint was probed live on the checked date; `seeded` means vendor knowledge, verified at first real use, with a failed `json` parse flipping the row to `browser` and logging the flip.
 
 | domain | mode | endpoint hint | confidence | checked |
 |---|---|---|---|---|
@@ -33,11 +33,11 @@ Mode `json` means a public structured board API exists and the harvest layer use
 | keka.com | browser | | seeded | 2026-12-02 |
 | smartrecruiters.com | json | api.smartrecruiters.com/{company} (probe: /Visa 404 html; exact api id differs from board slug, verify later) | seeded | 2026-12-02 |
 | breezy.hr | json | {company}.breezy.hr/json (probe: canva and hellobonsai slugs 404 html; correct slugs unknown, stays seeded) | seeded | 2026-12-02 |
-| zohorecruit.com | browser | board and posting pages are JS-rendered; server HTML carries only the title, so read the JD and inline apply form via the browser panel. Form is single-page and CAPTCHA-gated. | verified | 2026-12-04 |
+| zohorecruit.com | browser | board and posting pages are JS-rendered; server HTML carries only the title, so read the JD and inline apply form via Carry's browser. Form is single-page and CAPTCHA-gated. | verified | 2026-12-04 |
 | rippling.com | browser | | seeded | 2026-12-02 |
 | snaphunt.com | browser | | seeded | 2026-12-02 |
 | allremote.jobs | browser | | seeded | 2026-12-02 |
-| myworkdayjobs.com | browser | JS-heavy: harvest via browser panel | seeded | 2026-12-02 |
+| myworkdayjobs.com | browser | JS-heavy: harvest via Carry's browser | seeded | 2026-12-02 |
 | 20byte.com | browser | career page confirmed live (HTTP 200); vendor unknown, no known json api | seeded | 2026-12-02 |
 | eternaindonesia.com | browser | career page confirmed live (HTTP 200); vendor unknown, no known json api | seeded | 2026-12-02 |
 | teamtailor.com | browser | sdg.teamtailor.com board live and applyable (verified 2026-12-03 via /jd); look for a json endpoint at first harvest | seeded | 2026-12-08 |

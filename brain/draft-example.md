@@ -29,7 +29,7 @@ Score 4/10. Keyword match is weak: the role centers on support and product troub
 
 ## Fields
 
-Manifest below is patterned after a standard Ashby application form. In a real run, fields are enumerated from the live apply page via the browser panel (the Ashby list API does not expose form questions). Answer sources follow the hierarchy in `brain/pipeline.md`.
+Manifest below is patterned after a standard Ashby application form. In a real run, fields are enumerated from the live apply page via Carry's browser (the Ashby list API does not expose form questions). Answer sources follow the hierarchy in `brain/pipeline.md`.
 
 1. First name — text, required — "Arvianto" (profile)
 2. Last name — text, required — "Dwi Wicaksono" (profile)
@@ -54,7 +54,7 @@ None detected. The magic word check ran against the full JD and found no recruit
 
 ## Form notes
 
-- ATS: Ashby. Apply form renders client-side on the `/application` page; the board list API does not expose form questions, so real enumeration uses the browser panel.
+- ATS: Ashby. Apply form renders client-side on the `/application` page; the board list API does not expose form questions, so real enumeration uses Carry's browser.
 - Honeypot survey (example): nothing hidden visible in the API payload; a real run compares rendered page HTML against the visible snapshot and lists any HTML-only fields here by name.
 - Login: not required for public Ashby boards (example assumption, always verified at draft time).
 
