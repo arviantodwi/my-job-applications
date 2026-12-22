@@ -4,8 +4,8 @@ An OpenBot-operated job hunt pipeline for one person. A scheduled agent finds co
 
 ## How it works
 
-- **Schedule**: weekdays at 22:00 local time (`0 22 * * 1-5`), fresh session. The run window anchors to the last successful entry in `brain/run-log.md`, so missed runs self-heal.
-- **Sweep**: Sunday discovery now runs through the OpenBot browser with six short, role-first Google queries and spends no search credits. `brain/companies/sites.md` and `brain/companies/batches.md` stay as the retired batch cache.
+- **Schedule**: weekdays at 22:00 local time (`0 22 * * 1-5`), fresh session. Each board's `lastPolled` in `brain/poll-state.json` is the window anchor, so missed runs self-heal.
+- **Sweep**: Sunday discovery runs through the OpenBot browser with six short, role-first Google queries and spends no search credits. The old batch config lives in `brain/companies/retired/` for history only.
 - **Boards**: new JSON board candidates are validated against their live list endpoint before being added to `brain/companies/companies.md`; jobs always come from that live JSON, never from a Google result link.
 - **Gates**: dedupe against existing drafts and the run log, avoided fields, blocked companies, stale or non-remote or spam postings.
 - **Fit pass**: survivors are scored 0 to 10 against `brain/profile/profile.md` using the role keyword map in `brain/profile/preferences.md` and React/TypeScript/Tailwind emphasis. At most 8 drafts per run, target 6.
@@ -27,12 +27,11 @@ Discovery has no slash command. Ask Carry in chat for an ad-hoc run; the six que
 
 | Path | Role |
 |---|---|
-| `brain/companies/sites.md` | User-owned discovery config: base query and domain list. Append new domains at the bottom. |
-| `brain/pipeline.md` | The runbook. Single source of truth for run flow, gates, credit budget and note contract. |
+| `brain/pipeline.md` | The runbook. Single source of truth for run flow, gates and note contract. |
 | `brain/profile/profile.md` | CV-derived application facts only, rewritten by the CV sync routine. |
 | `brain/profile/extras.md` | Exact dates, application inputs, resume and cert paths. User-owned. |
 | `brain/profile/preferences.md` | Role keywords, avoided fields, preferences, blocked companies, geography. User-owned. |
-| `brain/companies/batches.md` | Generated batch and capability cache. Never edit by hand. |
+| `brain/companies/retired/` | Archived v1 batch config and cache. History only, not read by any run. |
 | `brain/run-log.md` | Append-only run and manual-check history. Also holds the dedupe seen-list. |
 | `brain/draft-example.md` | Canonical example of a draft note. |
 | `brain/manual-check.md` | Single manual posting check for chat requests, including multiple URLs and login handoff. |

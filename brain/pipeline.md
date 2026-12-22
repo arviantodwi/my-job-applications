@@ -9,10 +9,9 @@ Version 2, board-first, 2026-12-17.
 - Root: `/Users/arvi/Repos/Job Applications`. Every run executes with this as its working directory.
 - `brain/companies/companies.md`: registry of company boards, one row per board: Company | Vendor | Slug | Added | Source. User-editable, agent-appended by discovery.
 - `brain/companies/vendors.md`: public JSON endpoint templates, response fields and board URL patterns per vendor. Reference for poll and discovery.
-- `brain/poll-state.json`: machine state: per-board `lastPolled` and `seen` job ids, plus global `lastPoll` and `lastDiscovery`. Only runs write it.
-- `brain/companies/sites.md`: the user's domain list and base query for the retired batch discovery sweep.
-- `brain/companies/batches.md`: GENERATED cache for discovery: query batches plus capability rows. Never hand-edited.
-- `brain/run-log.md`: append-only, one entry per run. Holds the poll and discovery anchors.
+- `brain/poll-state.json`: the only machine anchor. Per-board `lastPolled` and `seen` job ids. Only runs write it.
+- `brain/companies/retired/`: archived v1 batch config and cache. History only, not read by any run.
+- `brain/run-log.md`: append-only evidence and history, one entry per run. Never drives a run window.
 - `brain/profile/profile.md`: CV-derived application facts, rewritten by the CV sync routine.
 - `brain/profile/extras.md`: exact dates, application inputs, resume and cert paths. User-owned.
 - `brain/profile/preferences.md`: `## Preferences` (cover letter tone), `## Application preferences`, `## Drafting guardrails`, `## Role keywords`, `## Avoided fields`, `## Blocked companies`, `## Excluded geographies`, `## Remote eligibility`. User-owned.
@@ -46,12 +45,12 @@ Discovery, dedupe, scoring and drafting proceed normally. The runner never submi
 
 Two scheduled tasks, both Asia/Jakarta:
 
-- **Daily poll**: Monday to Friday 22:00, cron `0 22 * * 1-5`, fresh session. The poll window anchors to the last successful poll, so a missed run self-heals.
+- **Daily poll**: Monday to Friday 22:00, cron `0 22 * * 1-5`, fresh session. The window is each board's `lastPolled` in `brain/poll-state.json`, so a missed run self-heals.
 - **Weekly discovery**: Sunday 22:00, cron `0 22 * * 0`, fresh session. Adds new company boards to the registry in time for Monday's poll. The Friday-to-Monday posting gap is covered because Monday's poll looks back to each board's `lastPolled`.
 
 ## Daily poll flow
 
-Execute in order. If a step fails hard, log status `failed` with the error, notify, and stop. A failed run leaves `poll-state.json` anchors untouched so the next run covers the gap.
+Execute in order. If a step fails hard, log status `failed` with the error, notify, and stop. A failed run leaves `poll-state.json` untouched so the next run covers the gap.
 
 1. **Date and state.** Check the current date. Read `brain/poll-state.json` and `brain/companies/companies.md`.
 2. **Read the registry.** Every row is one board: Company | Vendor | Slug. Skip a board whose vendor has no template in `brain/companies/vendors.md` and note it. A board that returned 404 on this poll and the previous one moves to `## Retired` in `brain/companies/companies.md` with the date.
@@ -74,7 +73,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
    - Write `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md` per the contract below, with `source: poll:<vendor>`, `location` and `company_hq` filled.
    - When the apply URL is public: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Login-walled or account-gated form: say so explicitly in `## Fields`; do not guess.
    - Use the list payload description when present; otherwise the detail fetch from step 6 supplies it.
-9. **Save state.** Write `brain/poll-state.json`: per board `lastPolled` and `seen`, global `lastPoll` = run time. Never move anchors on a failed run.
+9. **Save state.** Write `brain/poll-state.json`: per board `lastPolled` and `seen`. Never move `lastPolled` on a failed run.
 10. **Log.** Append the poll entry per the template in `brain/run-log.md`.
 11. **Notify.** Drafts greater than zero: notify with the count. Run failed or blocked: notify with the error. Nothing else.
 
@@ -84,12 +83,12 @@ Read `brain/companies/discovery.md` in full. It holds the six short role-first q
 
 1. Use one dedicated browser tab for the six Google queries and close it when done.
 2. Keep only JSON vendor boards from the result links. Never click a result link for a job: result links can be stale, so read the live board API instead.
-3. Validate each new board against its live list endpoint and append a row to `brain/companies/companies.md` under `## Boards`. Also seed that board in `brain/poll-state.json` with `lastPolled` set to the add date minus 14 days and an empty `seen` list. Never touch global `lastPoll` or any other board's state.
+3. Validate each new board against its live list endpoint and append a row to `brain/companies/companies.md` under `## Boards`. Also seed that board in `brain/poll-state.json` with `lastPolled` set to the add date minus 14 days and an empty `seen` list. Never touch any other board's state.
 4. Draft from live board JSON with the poll gates and the cap of 8 drafts per run.
-5. Append one discovery entry to `brain/run-log.md` and update `lastDiscovery` on success. Discovery never touches `lastPolled`.
+5. Append one discovery entry to `brain/run-log.md`. Discovery only seeds `lastPolled` for newly added boards and never changes an existing board's state.
 6. Notify with counts only when boards were added or drafts were written, or with the error if the run failed.
 
-`brain/companies/sites.md` and `brain/companies/batches.md` are the retired batch cache. Discovery does not use them.
+The old batch config and cache are archived under `brain/companies/retired/`. Discovery does not use them.
 
 ## Draft note contract
 
@@ -135,7 +134,7 @@ The runner never fills or submits a form: the user applies manually, then sets `
 - Extract each result title from `h3` and the display URL from `cite`; keep only JSON vendor domains from `brain/companies/vendors.md`. Skip aggregators, social posts and browser-only vendors.
 - Parse vendor and slug with the URL patterns in `brain/companies/vendors.md`, dedupe against `brain/companies/companies.md`, then validate the vendor list endpoint before adding a board row. Send a browser-like `User-Agent: Mozilla/5.0` and `Accept: application/json`, because the Ashby endpoint returns 403 from this machine without a User-Agent.
 - Never click a Google result link to get a job: a checked APAC result led to `?error=true` even though the board API was live with 18 jobs. Read the live board JSON instead.
-- Draft survivors from that live JSON with `source: disc:<vendor>`, cap 8 per run, target 6, and append one `discovery` entry to `brain/run-log.md`. Never move poll anchors.
+- Draft survivors from that live JSON with `source: disc:<vendor>`, cap 8 per run, target 6, and append one `discovery` entry to `brain/run-log.md`. Never change an existing board's state.
 
 ## Free supplements (OFF until the user asks)
 

@@ -1,6 +1,6 @@
 # Run log
 
-Append-only. One entry per run, newest LAST. Two entry kinds: `poll` anchors the daily poll window, `discovery` anchors the weekly discovery window. The next run of a kind anchors on the last entry of that kind whose status is `success` or `partial`. A failed run leaves its anchor untouched, so the next run covers the gap. Manual checks never change either anchor.
+Append-only evidence and history. One entry per run, newest LAST. Two entry kinds: `poll` and `discovery`. `brain/poll-state.json` is the only machine anchor; this log never drives a run window. A failed run leaves `poll-state.json` untouched, so the next run covers the gap. Manual checks never change `poll-state.json`.
 
 ## Entry templates (copy, fill, append)
 
@@ -9,11 +9,11 @@ Daily poll:
 ```
 ## Poll NNN — YYYY-MM-DD HH:mm (kind: poll)
 - status: success | partial | failed
-- window: since YYYY-MM-DD (last successful poll) | first poll
+- window: per-board lastPolled
 - boards: N polled, N ok, N failed, N retired
 - new jobs: N new, N seen-before, N filtered (avoid N, blocked N, geography N, not-eligible N, no-family N, stale N, lead-gate N)
 - drafted: N (cap 8, target 6)
-- state: poll-state updated, lastPoll YYYY-MM-DD
+- state: poll-state updated (per-board lastPolled)
 - notes: anything odd worth remembering
 ```
 
@@ -22,18 +22,17 @@ Weekly discovery:
 ```
 ## Discovery NNN — YYYY-MM-DD HH:mm (kind: discovery)
 - status: success | partial | failed
-- window: since YYYY-MM-DD (last successful discovery) | first discovery
-- credits: core X, retries X, depth X, total X — month estimate X/250
-- batches: B1 ok/failed ... B7 ok/failed
-- cache: unchanged | rebuilt (reason)
+- queries: N run (N blocked)
 - candidates: N board URLs found, N new, N duplicates, N invalid (404/bad payload)
-- added: N boards (vendor breakdown)
+- added: N boards (vendor breakdown), each seeded in poll-state
+- drafted: N (cap 8, target 6)
+- cost: none (free browser Google, public JSON)
 - notes: anything odd worth remembering
 ```
 
 ## Entries
 
-## Manual check template (copy, fill, append; never changes the run window anchor)
+## Manual check template (copy, fill, append; never changes `poll-state.json`)
 
 ```
 ## Manual check — YYYY-MM-DD HH:mm
