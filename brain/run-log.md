@@ -11,9 +11,9 @@ Daily poll:
 - status: success | partial | failed
 - window: per-board lastPolled
 - boards: N polled, N ok, N failed, N retired
-- new jobs: N new, N seen-before, N filtered (avoid N, blocked N, geography N, not-eligible N, no-family N, stale N, lead-gate N)
+- new jobs: N new, N seen-before, N filtered (avoid N, blocked N, geography N, not-eligible N, no-family N, stale N, lead-gate N, dedupe N)
 - drafted: N (cap 8, target 6)
-- state: poll-state updated (per-board lastPolled)
+- state: poll-state updated (per-board lastPolled, health and yield counts), seen-urls.md appended
 - notes: anything odd worth remembering
 ```
 
@@ -359,3 +359,21 @@ Weekly discovery:
 - source: /jdg
 - notes: Full Stack Software Engineer - AI Finance Agent, Singapore (Remote), published 2026-12-21, live Ashby JSON. Form not enumerated from a live snapshot; TODO(you) kept for unknown fields.
 
+
+## Poll 015 — 2026-12-22 22:00 (kind: poll)
+- status: success
+- window: per-board lastPolled (44 boards from 2026-12-21, 17 newly seeded boards from 2026-12-07)
+- boards: 61 polled, 61 ok, 0 failed, 0 retired
+- new jobs: 5280 new, 3145 seen-before, 5280 filtered (avoid 4, blocked 0, geography 379, not-eligible 294, no-family 4524, stale 2, lead-gate 66, dedupe 7)
+- drafted: 1 (cap 8, target 6)
+- state: poll-state updated (per-board lastPolled, health and yield counts), seen-urls.md appended
+- notes: All 61 public list endpoints returned HTTP 200 with browser-like headers, zero search credits, no browser and no forms. The 17 boards seeded by Discovery 001 on 2026-12-21 had their first poll (lastPolled 2026-12-07, empty seen), which explains most of the new-job count. BJAK (1544 jobs) and Jobgether (3573 jobs) supplied almost every role-family survivor; both post one remote listing per country and their JDs say candidates must already be based in that country, so only the Indonesia-labelled BJAK slots matched Arvi's residence and work authorization in `brain/profile/extras.md`. Four Indonesia BJAK roles reached the fit pass: Full Stack Software Engineer - AI Finance Agent (6, drafted), Backend Software Engineer - AI Finance Agent (4), Android Software Engineer - AI Finance Agent (3) and Android Software Engineer (3), all three skipped below the cap. BJAK Lead Software Engineer (Indonesia, globally remote) showed hands-on coding but no small-team evidence, so it failed the lead gate. Company HQ is unknown for BJAK and is flagged `company_hq: unknown` in the note. No low-yield boards (none at 10 or more zeroPolls). Apply forms were not enumerated from a live snapshot; the draft says so and keeps TODO(you) for unknown fields.
+
+## Poll 016 — 2026-12-23 22:00 (kind: poll)
+- status: success (re-run of the failed 2026-12-23 scheduled run)
+- window: per-board lastPolled 2026-12-22
+- boards: 61 polled, 61 ok, 0 failed, 0 retired
+- new jobs: 1045 new, 7475 seen-before, 1045 filtered (avoid 0, blocked 0, geography 31, not-eligible 31, no-family 971, stale 0, lead-gate 12, dedupe 0)
+- drafted: 0 (cap 8, target 6)
+- state: poll-state updated (per-board lastPolled, health and yield counts)
+- notes: Re-ran the failed scheduled daily poll with all 61 public list endpoints returning HTTP 200, browser-like headers, zero search credits, no browser and no forms. Every one of the 31 role-family survivors came from Lever Jobgether and was a remote slot tied to a specific country outside Indonesia and outside the accepted worldwide/APAC scopes (US states, Brazil, France, Netherlands, Mexico, UK, Spain, Germany, Romania, South Africa, Italy, Greece, Canada, Poland), so all 31 failed remote eligibility. No low-yield boards (highest zeroPolls is 2). Zero drafts, so no notification per the pipeline rules.
