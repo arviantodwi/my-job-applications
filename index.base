@@ -38,6 +38,7 @@ views:
     sort:
       - property: found
         direction: DESC
+    columnSize: {}
   - type: kanban
     name: Pipeline
     groupBy:
