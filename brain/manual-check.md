@@ -30,10 +30,10 @@ If several pasted URLs need login, open those tabs and ask once, then resume all
 
 1. **Resolve.** Find the canonical posting: employer ATS page first, then company careers page. If resolution fails, use what is publicly visible and say so in `## Form notes`.
 2. **Gates.** Pre-fetch on title, company and slug against `brain/profile/preferences.md` `## Avoided fields` and `## Blocked companies`, then post-fetch on the full JD text. Any match: hard skip, tell the user why, and log it.
-3. **Dedupe.** Canonicalize the URL and compare against `drafts/**` frontmatter and the run log seen-list. Already seen: point at the existing note instead of writing a new one.
+3. **Dedupe.** Canonicalize the URL and compare against `brain/seen-urls.md` and `drafts/**` frontmatter. Already seen: point at the existing note instead of writing a new one.
 4. **Fetch and score.** Read the full JD from the public page or browser snapshot. Annotate age and remote status in the note. These are annotations, never rejections: the user brought the posting. Score 0 to 10 against `brain/profile/profile.md` and the rules in `brain/profile/preferences.md`.
 5. **Draft.** Write the note with the full contract in `brain/pipeline.md`, frontmatter `source: manual`, a `## Fields` manifest from visible fields only, the honeypot survey, the magic-word check, and a cover letter in the profile tone.
-6. **Log.** Append one manual entry to `brain/run-log.md`. Never move the poll anchors.
+6. **Log.** Append the drafted canonical URL to `brain/seen-urls.md` and one manual entry to `brain/run-log.md`. Never move the poll anchors.
 
 ## Report
 

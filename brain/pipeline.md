@@ -9,7 +9,8 @@ Version 2, board-first, 2026-12-17.
 - Root: `/Users/arvi/Repos/Job Applications`. Every run executes with this as its working directory.
 - `brain/companies/companies.md`: registry of company boards, one row per board: Company | Vendor | Slug | Added | Source. User-editable, agent-appended by discovery.
 - `brain/companies/vendors.md`: public JSON endpoint templates, response fields and board URL patterns per vendor. Reference for poll and discovery.
-- `brain/poll-state.json`: the only machine anchor. Per-board `lastPolled` and `seen` job ids. Only runs write it.
+- `brain/poll-state.json`: the only machine anchor. Per-board `lastPolled`, `seen` job ids, `consecutiveFailures`, `lastError`, `zeroPolls` and `lastFit`. Only real runs write it; a dry run never does.
+- `brain/seen-urls.md`: append-only canonical job URL seen-list, one URL per line. Backed by `drafts/**`; used by the poll, discovery and manual dedupe gates.
 - `brain/companies/retired/`: archived v1 batch config and cache. History only, not read by any run.
 - `brain/run-log.md`: append-only evidence and history, one entry per run. Never drives a run window.
 - `brain/profile/profile.md`: CV-derived application facts, rewritten by the CV sync routine.
@@ -53,12 +54,12 @@ Two scheduled tasks, both Asia/Jakarta:
 Execute in order. If a step fails hard, log status `failed` with the error, notify, and stop. A failed run leaves `poll-state.json` untouched so the next run covers the gap.
 
 1. **Date and state.** Check the current date. Read `brain/poll-state.json` and `brain/companies/companies.md`.
-2. **Read the registry.** Every row is one board: Company | Vendor | Slug. Skip a board whose vendor has no template in `brain/companies/vendors.md` and note it. A board that returned 404 on this poll and the previous one moves to `## Retired` in `brain/companies/companies.md` with the date.
+2. **Read the registry.** Every row is one board: Company | Vendor | Slug. Skip a board whose vendor has no template in `brain/companies/vendors.md` and note it. On HTTP 200 with the expected list shape, reset that board's `consecutiveFailures` to 0 and `lastError` to null. On a 404 or bad payload, increment `consecutiveFailures` and set `lastError` to the short reason; when it reaches 2, move the board to `## Retired` in `brain/companies/companies.md` with the date. Never move `lastPolled` on a failed board.
 3. **Fetch boards.** For each board, one GET to its vendor list endpoint (see `brain/companies/vendors.md`). Send `User-Agent: Mozilla/5.0` and `Accept: application/json` on every GET; the Ashby endpoint returns 403 from this machine without a User-Agent. Concurrency 6 to 8, retry a 429 after a short pause, never more than once. No search credits. Record per-board counts and errors. Do not fetch detail pages yet.
 4. **Normalize each job.** company, vendor, slug, vendor job id, title, url, apply URL when the payload has one, location text, remote flag, posted date (or `unknown`), description when the list payload already includes it (ashby, lever, recruitee, breezy) or the vendor requires a detail call (greenhouse, workable, smartrecruiters). Work from the JSON with a small script (python or jq), never paste whole payloads into the conversation: large boards (Stripe is over 700 jobs) are filtered deterministically before any text reaches the model. Apply the title-level gates below by script, then read only the surviving descriptions.
 5. **Filter, in order, and count every rejection.**
-   - **New since last poll**: per board, a job is new when its posted date is later than that board's `lastPolled`, or (no date) its id is not in that board's `seen` list. After the run, add the ids to `seen` (keep the last 200 per board) and set `lastPolled` to the run date. Discovery seeds a new board's `lastPolled` to its add date minus 14 days, the same freshness window as the stale gate, so its first poll only sees jobs inside that window. A board with no state at all still treats every current job as new.
-   - **Dedupe**: compare the canonical job URL against every `url:` in `drafts/**` and the run log seen-list.
+   - **New since last poll**: per board, a job is new when its posted date is on or after (`>=`) that board's `lastPolled`, or (no date) its id is not in that board's `seen` list. The `seen` list stops duplicates posted on the same day. After the run, add the ids to `seen`, keeping the last 200 per board plus every id for a job whose posted date is inside the 14-day freshness window (undated ids follow the 200 cap), and set `lastPolled` to the run date. Discovery seeds a new board's `lastPolled` to its add date minus 14 days, the same freshness window as the stale gate, so its first poll only sees jobs inside that window. A board with no state at all still treats every current job as new.
+   - **Dedupe**: compare the canonical job URL against `brain/seen-urls.md` and every `url:` in `drafts/**`. Append each drafted canonical URL to `brain/seen-urls.md` at draft time.
    - **Avoid gate**: match title, company and slug against `brain/profile/preferences.md` `## Avoided fields`; post-fetch on the full JD text for survivors. Hard skip, log `avoided field: <family>`.
    - **Blocked companies**: match the company name against `brain/profile/preferences.md` `## Blocked companies`. Hard skip, log `blocked company`.
    - **Excluded geographies**: `brain/profile/preferences.md` `## Excluded geographies`. Reject when the job location matches the list, or the company HQ matches it. HQ sources in order: vendor payload (for example breezy `location.country`), JD company blurb, company about page. Unknown HQ: keep, set `company_hq: unknown` in the note, flag it in the run log.
@@ -73,7 +74,7 @@ Execute in order. If a step fails hard, log status `failed` with the error, noti
    - Write `drafts/YYYY-MM/YYYY-MM-DD Company - Role.md` per the contract below, with `source: poll:<vendor>`, `location` and `company_hq` filled.
    - When the apply URL is public: open it, enumerate every visible field for the `## Fields` manifest, run the honeypot survey, detect magic words. Login-walled or account-gated form: say so explicitly in `## Fields`; do not guess.
    - Use the list payload description when present; otherwise the detail fetch from step 6 supplies it.
-9. **Save state.** Write `brain/poll-state.json`: per board `lastPolled` and `seen`. Never move `lastPolled` on a failed run.
+9. **Save state.** Write `brain/poll-state.json`: per board `lastPolled`, `seen`, `consecutiveFailures`, `lastError`, `zeroPolls` and `lastFit`. On HTTP 200, increment `zeroPolls` when that board produced zero drafted fits and reset it to 0 when it produced at least one; set `lastFit` to the run date for each board that produced a draft, otherwise leave it unchanged. Flag in the run log notes any board at 10 or more `zeroPolls` as low-yield, never auto-remove it. Never move `lastPolled` on a failed run.
 10. **Log.** Append the poll entry per the template in `brain/run-log.md`.
 11. **Notify.** Drafts greater than zero: notify with the count. Run failed or blocked: notify with the error. Nothing else.
 
@@ -83,12 +84,21 @@ Read `brain/companies/discovery.md` in full. It holds the six short role-first q
 
 1. Use one dedicated browser tab for the six Google queries and close it when done.
 2. Keep only JSON vendor boards from the result links. Never click a result link for a job: result links can be stale, so read the live board API instead.
-3. Validate each new board against its live list endpoint and append a row to `brain/companies/companies.md` under `## Boards`. Also seed that board in `brain/poll-state.json` with `lastPolled` set to the add date minus 14 days and an empty `seen` list. Never touch any other board's state.
-4. Draft from live board JSON with the poll gates and the cap of 8 drafts per run.
+3. Validate each new board against its live list endpoint and append a row to `brain/companies/companies.md` under `## Boards`. Also seed that board in `brain/poll-state.json` with `lastPolled` set to the add date minus 14 days, an empty `seen` list, `consecutiveFailures: 0`, `lastError: null`, `zeroPolls: 0` and `lastFit: null`. Never touch any other board's state.
+4. Draft from live board JSON with the poll gates and the cap of 8 drafts per run; append each drafted canonical URL to `brain/seen-urls.md`.
 5. Append one discovery entry to `brain/run-log.md`. Discovery only seeds `lastPolled` for newly added boards and never changes an existing board's state.
 6. Notify with counts only when boards were added or drafts were written, or with the error if the run failed.
 
 The old batch config and cache are archived under `brain/companies/retired/`. Discovery does not use them.
+
+## Dry-run mode (chat request)
+
+Ask Carry in chat for "simulate poll" or "dry run poll". No slash command and no new routine. `test_routine` covers the routine instructions themselves.
+
+1. Run steps 1 to 8 of the Daily poll flow exactly: same registry, same public GETs and browser-like headers, same retry rules, same gates in order, same normalization and fit pass. Read `brain/poll-state.json` and `brain/seen-urls.md` as they are, without touching them.
+2. Write nothing: no `brain/poll-state.json`, no `brain/seen-urls.md`, no `drafts/` notes, no `brain/run-log.md` entry, and no notification. Skip step 8's live apply-form enumeration and honeypot survey because no note is written.
+3. Report per-board counts and errors, each gate tally, would-be retirements and low-yield flags, plus would-be drafts with company, role, vendor, canonical URL, role family and score. Compare the tallies against the last poll entry in `brain/run-log.md` and call out differences caused by the `>=` date rule or `seen` retention.
+4. Finish with "dry run: no files changed" and confirm it with `git status --short`.
 
 ## Draft note contract
 

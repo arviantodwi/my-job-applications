@@ -7,7 +7,7 @@ An OpenBot-operated job hunt pipeline for one person. A scheduled agent finds co
 - **Schedule**: weekdays at 22:00 local time (`0 22 * * 1-5`), fresh session. Each board's `lastPolled` in `brain/poll-state.json` is the window anchor, so missed runs self-heal.
 - **Sweep**: Sunday discovery runs through the OpenBot browser with six short, role-first Google queries and spends no search credits. The old batch config lives in `brain/companies/retired/` for history only.
 - **Boards**: new JSON board candidates are validated against their live list endpoint before being added to `brain/companies/companies.md`; jobs always come from that live JSON, never from a Google result link.
-- **Gates**: dedupe against existing drafts and the run log, avoided fields, blocked companies, stale or non-remote or spam postings.
+- **Gates**: dedupe against `brain/seen-urls.md` and existing drafts, avoided fields, blocked companies, stale or non-remote or spam postings.
 - **Fit pass**: survivors are scored 0 to 10 against `brain/profile/profile.md` using the role keyword map in `brain/profile/preferences.md` and React/TypeScript/Tailwind emphasis. At most 8 drafts per run, target 6.
 - **Drafts**: one Markdown note per posting in `drafts/YYYY-MM/` with the full note contract (frontmatter, Snapshot, Fit, Fields, Cover letter, Special instructions, Form notes, Log).
 - **Logging and alerts**: the run appends one entry to `brain/run-log.md` and notifies only when drafts were written or the run failed.
@@ -23,6 +23,8 @@ Manual checks are moving to chat. Paste one or more URLs and Carry follows `brai
 
 Discovery has no slash command. Ask Carry in chat for an ad-hoc run; the six queries live in `brain/companies/discovery.md`.
 
+For a no-write test, ask Carry in chat for "simulate poll": it runs the poll gates and fit pass and reports tallies and would-be drafts without writing state, drafts or logs.
+
 ## Repository layout
 
 | Path | Role |
@@ -32,7 +34,9 @@ Discovery has no slash command. Ask Carry in chat for an ad-hoc run; the six que
 | `brain/profile/extras.md` | Exact dates, application inputs, resume and cert paths. User-owned. |
 | `brain/profile/preferences.md` | Role keywords, avoided fields, preferences, blocked companies, geography. User-owned. |
 | `brain/companies/retired/` | Archived v1 batch config and cache. History only, not read by any run. |
-| `brain/run-log.md` | Append-only run and manual-check history. Also holds the dedupe seen-list. |
+| `brain/poll-state.json` | Only machine anchor: per-board `lastPolled`, `seen`, failure and yield counters. |
+| `brain/seen-urls.md` | Append-only canonical job URL seen-list for dedupe. |
+| `brain/run-log.md` | Append-only run and manual-check history. Evidence only; never drives a run window. |
 | `brain/draft-example.md` | Canonical example of a draft note. |
 | `brain/manual-check.md` | Single manual posting check for chat requests, including multiple URLs and login handoff. |
 | `brain/access-modes.md` | Small site lookup for the manual check. Add a row to cover a new site. |
